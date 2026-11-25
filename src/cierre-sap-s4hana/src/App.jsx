@@ -11,7 +11,10 @@ import * as C from "./slides/s3.jsx";
 const SLIDES = [
   { C: A.Portada, t: "Portada", sec: null, tr: "zoom" },
   { C: A.Agenda, t: "Agenda", sec: null, tr: "wipe" },
-  { C: A.Contexto, t: "Contexto general", sec: 0, tr: "shutter" },
+  { C: A.Empresa, t: "¿Quién es Meridian Motors Group?", sec: 0, tr: "shutter" },
+  { C: A.Problema, t: "El problema", sec: 0, tr: "push" },
+  { C: A.PorQueSap, t: "¿Por qué SAP S/4HANA?", sec: 0, tr: "wipe" },
+  { C: A.Contexto, t: "Contexto general", sec: 0, tr: "rise" },
   { C: A.Arquitectura, t: "¿Qué integra nuestro ERP?", sec: 0, tr: "rise" },
   { C: A.Carta, t: "Carta de autorización", sec: 0, tr: "push" },
   { C: A.Olas, t: "Olas de puesta en marcha", sec: 0, tr: "wipe" },

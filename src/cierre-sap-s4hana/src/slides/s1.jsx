@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Users, Globe, MapPin, CalendarDays, Flag, Rocket, CalendarCheck, HardHat, Briefcase, UserCheck, Clock } from "lucide-react";
+import { Users, Globe, MapPin, CalendarDays, Flag, Rocket, CalendarCheck, HardHat, Briefcase, UserCheck, Clock, Landmark, Boxes, Timer, Receipt, FileSpreadsheet, Building2, Hourglass, Gauge, Factory, ArrowDown } from "lucide-react";
 import { Slide, Item, Group, Counter, Draw, v, at, ease, easeInOut, SplitText } from "../ui.jsx";
 import * as D from "../data.js";
 import { Logo } from "../logo.jsx";
@@ -77,6 +77,226 @@ export function Agenda() {
         style={{ position: "absolute", left: 1290, right: 120, top: 350, height: 548, overflow: "hidden", background: "#000" }}
       >
         <motion.img src={logoRender} alt="Meridian Motors Group" style={{ width: "100%", height: "100%", objectFit: "contain" }} variants={{ hidden: { scale: 1.15 }, show: { scale: 1, transition: { duration: 6, ease: "easeOut" } } }} />
+      </motion.div>
+    </Slide>
+  );
+}
+
+/* ================================================================ Empresa */
+export function Empresa() {
+  const E = D.empresa;
+  // Linea de tiempo: de la fundacion a la ultima adquisicion, a escala
+  const TW = 640;
+  const yx = (y) => ((y - E.desde) / (E.adqHasta - E.desde)) * TW;
+  const adq = Array.from({ length: E.adquisiciones }, (_, i) => E.adqDesde + (i * (E.adqHasta - E.adqDesde)) / (E.adquisiciones - 1));
+  return (
+    <Slide kicker="Contexto general" title="¿Quién es Meridian Motors Group?" subtitle={<>Un fabricante automotriz global que <b>creció comprando empresas</b>, cada una con su propio sistema</>}>
+      {/* Izquierda: que hace y como crecio */}
+      <Group stagger={0.12} delay={0.3} style={{ position: "absolute", left: 120, top: 360, width: 660 }}>
+        <Item variants={v.left} className="label">Qué hace</Item>
+        <Item variants={v.left} style={{ font: "300 44px/1.15 var(--sans)", letterSpacing: "-.01em", marginTop: 16 }}>
+          Fabrica <b style={{ fontWeight: 600 }}>autos y autopartes</b> desde {E.desde}
+        </Item>
+        <Item variants={v.left} style={{ display: "flex", alignItems: "center", gap: 10, font: "400 21px/1 var(--sans)", color: "var(--gray-70)", marginTop: 16 }}>
+          <Landmark size={22} color="var(--blue-60)" strokeWidth={1.75} /> Sede en la {E.sede}
+        </Item>
+        <Item variants={v.left} className="label" style={{ marginTop: 52 }}>Cómo creció</Item>
+      </Group>
+
+      <Group stagger={0} style={{ position: "absolute", left: 120, top: 588, width: TW + 20, height: 110 }}>
+        <svg width={TW + 20} height={110} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <Draw d={`M0 40 H${yx(E.adqDesde)}`} stroke="var(--gray-30)" width={4} delay={0.9} duration={0.8} />
+          <Draw d={`M${yx(E.adqDesde)} 40 H${TW}`} stroke="var(--blue-60)" width={4} delay={1.6} duration={0.6} />
+        </svg>
+        <motion.div variants={at(0.9, "pop")} style={{ position: "absolute", left: -9, top: 31, width: 18, height: 18, background: "var(--blue-100)" }} />
+        <motion.div variants={at(1.0, "fade")} style={{ position: "absolute", left: 0, top: 66, font: "400 16px/1.3 var(--mono)", color: "var(--gray-70)" }}>
+          {E.desde}
+          <br />
+          fundación
+        </motion.div>
+        {adq.map((y, i) => (
+          <motion.div key={i} variants={at(1.7 + i * 0.09, "pop")} style={{ position: "absolute", left: yx(y) - 8, top: 32, width: 16, height: 16, background: "var(--blue-60)", outline: "4px solid var(--bg)" }} />
+        ))}
+        <motion.div variants={at(2.2, "fade")} style={{ position: "absolute", left: yx(E.adqDesde) - 40, top: 66, width: TW - yx(E.adqDesde) + 60, textAlign: "center", font: "400 16px/1.3 var(--mono)", color: "var(--blue-70)" }}>
+          {E.adqDesde} a {E.adqHasta}
+          <br />
+          {E.adquisiciones} adquisiciones
+        </motion.div>
+      </Group>
+
+      <motion.div
+        variants={at(2.5, "up")}
+        style={{ position: "absolute", left: 120, top: 764, width: 660, height: 176, background: "var(--blue-100)", color: "#fff", padding: "30px 34px", display: "flex", flexDirection: "column", justifyContent: "center" }}
+      >
+        <div style={{ font: "400 15px/1 var(--mono)", color: "var(--blue-30)", textTransform: "uppercase", letterSpacing: ".04em" }}>El origen del problema</div>
+        <div style={{ font: "300 27px/1.3 var(--sans)", marginTop: 14 }}>
+          Cada compra trajo <b style={{ fontWeight: 600 }}>sus propios sistemas</b>: hoy son 20 localidades que operan como 20 empresas
+        </div>
+      </motion.div>
+
+      {/* Derecha: tamano de la compania */}
+      <Group stagger={0.07} delay={0.5} style={{ position: "absolute", left: 860, right: 120, top: 360, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 2 }}>
+        {D.empresaStats.map((s, i) => (
+          <Item key={s.label} variants={v.up} className="tile" style={{ height: 200, padding: "26px 28px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div style={{ font: "400 15px/1 var(--mono)", color: "var(--blue-60)", height: 15 }}>{s.pre || ""}</div>
+            <div style={{ font: "300 56px/1 var(--sans)", letterSpacing: "-.02em" }}>
+              <Counter to={s.to} suffix={s.suffix || ""} delay={0.6 + i * 0.07} />
+            </div>
+            <div style={{ font: "400 19px/1.25 var(--sans)", color: "var(--gray-70)" }}>{s.label}</div>
+          </Item>
+        ))}
+      </Group>
+      <motion.div
+        variants={at(1.4, "up")}
+        style={{ position: "absolute", left: 860, right: 120, top: 764, height: 176, background: "var(--blue-60)", color: "#fff", display: "flex", alignItems: "center", gap: 40, padding: "0 40px" }}
+      >
+        <div style={{ flex: "none", font: "300 88px/1 var(--sans)", letterSpacing: "-.02em" }}>24/7</div>
+        <div style={{ font: "300 25px/1.35 var(--sans)", color: "var(--blue-10)" }}>
+          Las plantas <b style={{ fontWeight: 600, color: "#fff" }}>no se detienen</b>: por eso el cambio de sistema tenía que hacerse por olas, sede por sede, sin parar ninguna línea.
+        </div>
+      </motion.div>
+    </Slide>
+  );
+}
+
+/* ================================================================ Problema */
+const probIcons = [CalendarDays, Boxes, Timer, Receipt];
+const sysTones = ["var(--gray-30)", "var(--gray-50)", "var(--blue-30)", "var(--gray-70)", "var(--blue-50)", "var(--gray-20)"];
+
+export function Problema() {
+  const W = 780;
+  const sq = 40;
+  const sg = 8;
+  const gw = 3 * sq + 2 * sg;
+  const gx = [130, 390, 650];
+  const consTop = 300;
+  return (
+    <Slide kicker="Contexto general" title="El problema: 20 empresas en lugar de una" subtitle={<>Cada localidad trabaja con su propio sistema y <b>la dirección decide con información vieja</b></>}>
+      {/* Izquierda: de 20 sistemas a una consolidacion a mano */}
+      <Group stagger={0} style={{ position: "absolute", left: 120, top: 360, width: W, height: 560 }}>
+        <svg width={W} height={560} style={{ position: "absolute", inset: 0 }}>
+          {gx.map((x, i) => (
+            <Draw key={i} d={`M${x} 228 V264 H${W / 2} V${consTop}`} stroke="var(--gray-50)" width={2} delay={1.5 + i * 0.08} duration={0.6} />
+          ))}
+          <Draw d={`M${W / 2} ${consTop + 104} V${consTop + 160}`} stroke="var(--gray-50)" width={2} delay={2.4} duration={0.4} />
+        </svg>
+        {D.regiones.map((r, g) => (
+          <div key={r.name} style={{ position: "absolute", left: gx[g] - gw / 2, top: 0, width: gw }}>
+            <motion.div variants={at(0.4 + g * 0.1, "fade")} style={{ font: "400 15px/1 var(--mono)", color: "var(--gray-60)", textTransform: "uppercase", textAlign: "center", whiteSpace: "nowrap", marginLeft: -40, marginRight: -40 }}>
+              {r.name} · {r.n}
+            </motion.div>
+            <div style={{ display: "grid", gridTemplateColumns: `repeat(3, ${sq}px)`, gap: sg, marginTop: 18 }}>
+              {Array.from({ length: r.n }).map((_, i) => (
+                <motion.div key={i} variants={at(0.5 + g * 0.15 + i * 0.04, "pop")} style={{ width: sq, height: sq, background: sysTones[(i * 5 + g * 2) % sysTones.length] }} />
+              ))}
+            </div>
+          </div>
+        ))}
+        <motion.div
+          variants={at(2.0, "pop")}
+          className="tile"
+          style={{ position: "absolute", left: W / 2 - 230, top: consTop, width: 460, height: 104, display: "flex", alignItems: "center", gap: 20, padding: "0 26px", borderLeft: "4px solid var(--gray-50)" }}
+        >
+          <FileSpreadsheet size={34} color="var(--gray-70)" strokeWidth={1.5} />
+          <div>
+            <div style={{ font: "600 22px/1.2 var(--sans)" }}>Consolidación manual</div>
+            <div style={{ font: "400 17px/1.3 var(--sans)", color: "var(--gray-60)", marginTop: 4 }}>hojas de cálculo y datos maestros duplicados</div>
+          </div>
+        </motion.div>
+        <motion.div variants={at(2.5, "fade")} style={{ position: "absolute", left: W / 2 + 18, top: consTop + 116, font: "400 16px/1 var(--mono)", color: "var(--blue-70)" }}>
+          15 días después
+        </motion.div>
+        <motion.div
+          variants={at(2.7, "up")}
+          style={{ position: "absolute", left: W / 2 - 230, top: consTop + 160, width: 460, height: 100, background: "var(--blue-100)", color: "#fff", display: "flex", alignItems: "center", gap: 20, padding: "0 26px" }}
+        >
+          <Building2 size={34} color="var(--blue-30)" strokeWidth={1.5} />
+          <div>
+            <div style={{ font: "600 22px/1.2 var(--sans)" }}>Dirección general</div>
+            <div style={{ font: "400 17px/1.3 var(--sans)", color: "var(--blue-30)", marginTop: 4 }}>por fin ve los números del mes</div>
+          </div>
+        </motion.div>
+        <motion.div variants={at(0.9, "fade")} style={{ position: "absolute", left: 0, right: 0, top: 194, textAlign: "center", font: "400 15px/1 var(--mono)", color: "var(--gray-50)" }}>
+          cada cuadro es una localidad con su propio sistema
+        </motion.div>
+      </Group>
+
+      {/* Derecha: lo que duele hoy */}
+      <Group stagger={0.1} delay={0.6} style={{ position: "absolute", left: 980, right: 120, top: 360, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 2 }}>
+        {D.problema.map((p, i) => {
+          const I = probIcons[i];
+          return (
+            <Item key={p.k} variants={v.up} className="tile" style={{ height: 206, padding: "24px 28px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                <div style={{ font: "300 60px/1 var(--sans)", letterSpacing: "-.02em", color: "var(--blue-70)", fontSize: p.unit ? 60 : 44, height: 60, display: "flex", alignItems: "flex-end" }}>
+                  {p.big}
+                  {p.unit && <span style={{ fontSize: 28, marginLeft: 8, color: "var(--gray-60)" }}>{p.unit}</span>}
+                </div>
+                <I size={26} color="var(--blue-60)" strokeWidth={1.75} />
+              </div>
+              <div style={{ font: "600 20px/1.2 var(--sans)", marginTop: 18 }}>{p.k}</div>
+              <div style={{ font: "400 17px/1.35 var(--sans)", color: "var(--gray-60)", marginTop: 6 }}>{p.d}</div>
+            </Item>
+          );
+        })}
+      </Group>
+      <motion.div
+        variants={at(2.0, "up")}
+        style={{ position: "absolute", left: 980, right: 120, top: 794, height: 146, background: "var(--blue-100)", color: "#fff", display: "flex", alignItems: "center", gap: 28, padding: "0 34px" }}
+      >
+        <Hourglass size={40} color="var(--blue-40)" strokeWidth={1.5} style={{ flex: "none" }} />
+        <div>
+          <div style={{ font: "400 15px/1 var(--mono)", color: "var(--blue-30)", textTransform: "uppercase", letterSpacing: ".04em" }}>Fecha límite · fin de 2027</div>
+          <div style={{ font: "300 23px/1.35 var(--sans)", marginTop: 10 }}>
+            SAP termina el mantenimiento estándar de <b style={{ fontWeight: 600 }}>ECC</b>. Esperar significa migrar a la fuerza, con consultores escasos y tarifas al alza.
+          </div>
+        </div>
+      </motion.div>
+    </Slide>
+  );
+}
+
+/* ================================================================ Por que SAP */
+const sapIcons = [Gauge, CalendarCheck, Factory, Globe];
+
+export function PorQueSap() {
+  return (
+    <Slide kicker="Contexto general" title="¿Por qué SAP S/4HANA?" subtitle={<>Cada razón <b>ataca uno de los problemas</b> de la diapositiva anterior</>}>
+      <Group stagger={0.12} delay={0.4} style={{ position: "absolute", left: 120, right: 120, top: 350, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 2 }}>
+        {D.porQueSap.map((r, i) => {
+          const I = sapIcons[i];
+          return (
+            <Item key={r.k} variants={v.up} className="tile" style={{ height: 500, display: "flex", flexDirection: "column", borderTop: "4px solid var(--blue-60)" }}>
+              <div style={{ padding: "28px 30px 0", flex: 1 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span style={{ font: "300 44px/1 var(--sans)", color: "var(--blue-60)" }}>{String(i + 1).padStart(2, "0")}</span>
+                  <I size={30} color="var(--blue-60)" strokeWidth={1.5} />
+                </div>
+                <div style={{ font: "600 27px/1.2 var(--sans)", marginTop: 26 }}>{r.k}</div>
+                <div style={{ font: "400 16px/1.3 var(--mono)", color: "var(--blue-70)", marginTop: 12 }}>{r.f}</div>
+                <div style={{ font: "400 19px/1.4 var(--sans)", color: "var(--gray-70)", marginTop: 16 }}>{r.d}</div>
+              </div>
+              <div style={{ background: "var(--gray-10)", margin: "0 2px 2px", padding: "18px 28px 20px" }}>
+                <div style={{ font: "400 14px/1 var(--mono)", color: "var(--gray-60)", textTransform: "uppercase" }}>Antes</div>
+                <div style={{ font: "400 22px/1.2 var(--sans)", color: "var(--gray-60)", marginTop: 6, textDecoration: "line-through", textDecorationColor: "var(--gray-50)" }}>{r.antes}</div>
+                <motion.div variants={at(1.4 + i * 0.15, "fade")}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, font: "400 14px/1 var(--mono)", color: "var(--blue-60)", textTransform: "uppercase", marginTop: 16 }}>
+                    <ArrowDown size={14} /> Con S/4HANA
+                  </div>
+                  <div style={{ font: "400 34px/1.1 var(--sans)", color: "var(--blue-70)", marginTop: 6 }}>{r.con}</div>
+                </motion.div>
+              </div>
+            </Item>
+          );
+        })}
+      </Group>
+      <motion.div
+        variants={at(2.2, "up")}
+        style={{ position: "absolute", left: 120, right: 120, top: 868, height: 82, background: "var(--blue-100)", color: "#fff", display: "flex", alignItems: "center", padding: "0 34px", font: "300 25px/1.3 var(--sans)" }}
+      >
+        <span>
+          La Dirección eligió esta plataforma, y además <b style={{ fontWeight: 600 }}>es la que el problema necesitaba</b>
+        </span>
       </motion.div>
     </Slide>
   );

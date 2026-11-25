@@ -17,11 +17,76 @@ export const equipoRoles = [
 ];
 
 export const secciones = [
-  { num: "01", name: "Contexto y planeación", sub: "Plataforma, acta, olas, cronograma y recursos" },
+  { num: "01", name: "Contexto y planeación", sub: "Empresa, problema, plataforma, acta, olas, cronograma y recursos" },
   { num: "02", name: "Costos y decisiones", sub: "Presupuesto y viabilidad" },
   { num: "03", name: "Resultados y riesgos", sub: "Antes y después, riesgos y plan de contingencia" },
   { num: "04", name: "Cierre formal", sub: "Cierre, autorización y lecciones aprendidas" },
   { num: "05", name: "Valor y retroalimentación", sub: "Lo que gana la compañía y lo que salió bien" },
+];
+
+// Quien es la compania.
+// Cifras de operacion: caso del equipo (04_Proyecto_ERP_Meridian_Motors/ERP_Automotriz_Implementacion_SAP.pdf).
+// Fundacion, sede, adquisiciones y proveedores: deck del Equipo 3 (MERIDIA Cloud, Infraestructura), lamina 3.
+// Se omiten sus ingresos (18,400 M), vehiculos y plantas porque contradicen las ventas de 2,000 M del caso.
+export const empresa = {
+  desde: 1978,
+  sede: "Ciudad de México",
+  adquisiciones: 6,
+  adqDesde: 2011,
+  adqHasta: 2023,
+};
+export const empresaStats = [
+  { to: 2000, pre: "USD", suffix: " M", label: "ventas al año" },
+  { to: 500, pre: "USD", suffix: " M", label: "manufactura al año" },
+  { to: 10, pre: "USD", suffix: " M", label: "conciliación contable" },
+  { to: 1400, label: "proveedores justo a tiempo" },
+  { to: 20, label: "localidades en 3 continentes" },
+  { to: 10000, suffix: "+", label: "usuarios" },
+];
+export const regiones = [
+  { name: "Norteamérica", n: 9 },
+  { name: "Sudamérica", n: 6 },
+  { name: "Europa", n: 5 },
+];
+
+// El problema antes del proyecto. Fuente: Meridian One, guia de dominio, seccion 3.
+export const problema = [
+  { big: "15", unit: "días", k: "Cierre contable global", d: "Cada planta cierra por su cuenta y se consolida a mano en hojas de cálculo" },
+  { big: "48", unit: "h", k: "Retraso del inventario", d: "La dirección ve el inventario dos días tarde: faltantes, excedentes y paros de línea" },
+  { big: "5", unit: "s", k: "Latencia entre continentes", d: "La operación 24/7 no tiene respuesta garantizada entre sedes" },
+  { big: "Por país", k: "Facturación y protección de datos", d: "CFDI, NF-e, GDPR o LGPD resueltos por separado: más riesgo fiscal" },
+];
+
+// Por que SAP S/4HANA: cada razon contra el problema que resuelve
+export const porQueSap = [
+  {
+    k: "Todo en tiempo real",
+    f: "HANA: base de datos en memoria",
+    d: "Calcula sobre los datos al momento, sin tablas de totales que se actualizan aparte.",
+    antes: "48 h de retraso",
+    con: "Al instante",
+  },
+  {
+    k: "Cierre contable rápido",
+    f: "Universal Journal: un solo libro",
+    d: "Finanzas y costos registran cada movimiento una sola vez: no hay que conciliarlos.",
+    antes: "15 días",
+    con: "5 días",
+  },
+  {
+    k: "Hecho para una automotriz",
+    f: "SAP S/4HANA for Automotive",
+    d: "Justo a tiempo, justo en secuencia y Kanban vienen de fábrica, sin programarlos.",
+    antes: "Desarrollo a la medida",
+    con: "Incluido",
+  },
+  {
+    k: "Cumple en cada país",
+    f: "Versiones legales por país",
+    d: "CFDI, NF-e, GDPR y LGPD incluidos y actualizados por SAP: un cambio de ley se configura.",
+    antes: "Cada sede por su cuenta",
+    con: "Una plataforma",
+  },
 ];
 
 export const contexto = [
