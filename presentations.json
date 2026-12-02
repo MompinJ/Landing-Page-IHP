@@ -1,6 +1,20 @@
 {
   "presentations": [
     {
+      "slug": "proyecto-redes",
+      "title": "Red de campus multisede",
+      "subtitle": "Proyecto final, Diseño de Redes, UCC",
+      "description": "Planteamiento del proyecto: dos campus (Torrente y Calasanz) más ISP, VLANs, DHCP y rutas estáticas sin ruta por defecto. 8 slides en React sobre la plantilla UCC; después se explica la práctica en Packet Tracer.",
+      "date": "2026-12",
+      "tags": [
+        "UCC",
+        "Diseño de Redes",
+        "Packet Tracer"
+      ],
+      "accent": "#005074",
+      "path": "presentations/proyecto-redes/index.html"
+    },
+    {
       "slug": "cierre-sap-s4hana",
       "title": "Cierre del proyecto SAP S/4HANA",
       "subtitle": "Meridian Motors Group — Unidad 5, UCC",
