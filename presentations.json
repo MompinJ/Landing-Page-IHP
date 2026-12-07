@@ -15,6 +15,24 @@
       "path": "presentations/proyecto-redes/index.html"
     },
     {
+      "slug": "check-eat-movil",
+      "title": "Check-Eat Móvil",
+      "subtitle": "App del paciente · Nutrición — Construcción y Pruebas de Sistemas de Software, UCC",
+      "description": "Presentación de la app móvil del paciente de Check-Eat: el problema entre consulta y consulta, las cuatro pestañas (Hoy, Agua, Calendario, Perfil), mi dieta en PDF, mi avance, el modo sin conexión, privacidad, primeros pasos y la estructura técnica completa (arquitectura, lenguajes, app y servidor por dentro, base de datos, despliegue, versiones y calidad), cerrando con el piloto, el modelo de negocio y los siguientes pasos. 21 diapositivas en React + framer-motion con el sistema de diseño de Check-Eat (Inter, Space Grotesk, Space Mono, verdes de marca, bordes negros y sombras duras), teléfonos interactivos (marcar comidas, llenar la botella de agua, descargar la dieta, simular la reconexión), contadores animados, transición de mosaico de casillas y tarjeta de capítulo para la parte técnica. Build de un solo HTML autocontenido; con ?print se exporta a PDF.",
+      "date": "2026-11",
+      "tags": [
+        "UCC",
+        "Check-Eat",
+        "App móvil",
+        "React Native",
+        "Nutrición",
+        "React"
+      ],
+      "accent": "#0f4c2d",
+      "theme": "check-eat",
+      "path": "presentations/check-eat/index.html"
+    },
+    {
       "slug": "cierre-sap-s4hana",
       "title": "Cierre del proyecto SAP S/4HANA",
       "subtitle": "Meridian Motors Group — Unidad 5, UCC",
@@ -122,8 +140,8 @@
       "path": "presentations/nom-035-react/index.html"
     },
     {
-      "slug": "check-eat",
-      "title": "Check-Eat",
+      "slug": "check-eat-ejecutiva",
+      "title": "Check-Eat (versión ejecutiva, mayo 2026)",
       "subtitle": "Nutricion Estudiantil - UCC",
       "description": "Presentacion ejecutiva del producto Check-Eat para autoridades academicas de la Universidad Cristobal Colon. 10 diapositivas que cubren vision, paradigma, diseno, motor antropometrico, stack y roadmap.",
       "date": "2026-05",
@@ -134,7 +152,7 @@
       ],
       "accent": "#0f4c2d",
       "theme": "check-eat",
-      "path": "presentations/check-eat/index.html"
+      "path": "presentations/check-eat-ejecutiva/index.html"
     }
   ],
   "templates": [

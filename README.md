@@ -11,7 +11,7 @@ Hub estatico para navegar entre presentaciones independientes. Cada presentacion
   hub.js                  # Render dinamico de tarjetas
   presentations.json      # Manifest de presentaciones y plantillas
   presentations/          # Presentaciones reales (una carpeta por slug)
-    check-eat/
+    check-eat-ejecutiva/
       index.html
       Check-Eat.pdf
       css/styles.css
@@ -139,12 +139,13 @@ Campos `subtitle`, `description`, `date`, `tags`, `accent`, `theme` son opcional
 
 | Slug | Titulo |
 |---|---|
+| `check-eat-movil` | Check-Eat Móvil — app del paciente para Construcción y Pruebas de Sistemas de Software (UCC), sistema de diseño de Check-Eat, teléfonos interactivos (21 slides, React). Publicada en `presentations/check-eat/` (la ruta vieja `check-eat-movil/` redirige). Fuente en `src/check-eat-movil` (compilar y copiar `dist/index.html` a `presentations/check-eat/`) |
 | `cierre-sap-s4hana` | Cierre del proyecto SAP S/4HANA — Meridian Motors Group, Unidad 5 de Evaluacion y gestion de proyectos tecnologicos (UCC), sistema de diseño IBM Carbon (29 slides, React). Fuente en `src/cierre-sap-s4hana` (compilar y copiar `dist/index.html`) |
 | `gateway-tecnica` | Gateway — Arquitectura Tecnica, HUB Digital IHP para el area de TI (microservicios tras el API Gateway + capitulo tecnico), identidad Hutchison Ports (13 slides, React) |
 | `gateway-react` | Gateway by Hutchison Ports — version React de la ejecutiva (25 slides con recorrido en video modulo por modulo), sucesora de la vanilla `gateway` |
 | `gateway-navy` | Gateway — Navy Edition: espejo oscuro de `gateway-react` (mismo contenido, transiciones y videos; rediseño navy/glass para salas oscuras). Misma app Vite, pagina `dark.html` |
 | `nom-035` | NOM-035 — Modulo 0, factores de riesgo psicosocial, identidad Hutchison Ports v4.1 (en construccion) |
-| `check-eat` | Check-Eat — Nutricion Estudiantil UCC (10 slides) |
+| `check-eat-ejecutiva` | Check-Eat — Nutricion Estudiantil UCC, versión ejecutiva de mayo 2026 (10 slides, vanilla) |
 | `infra-azure-hub` | Infraestructura Azure — HUB Hutchison Ports, Fase 1 economica (11 slides, React) |
 | `infra-gateway` | HUB Digital IHP — Que se contrata en la nube y cuanto cuesta (divulgativa, servicio por servicio + costos), identidad Hutchison Ports v4.1 (13 slides, HTML/CSS/JS) |
 
