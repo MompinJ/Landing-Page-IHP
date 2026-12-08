@@ -148,32 +148,24 @@ button { cursor: pointer; background: none; }
 .nav .btn { min-height: 44px; padding: 0 22px; font-size: 13px; }
 .mensaje { color: var(--sea); background: var(--sky20); padding: 10px 14px; font-size: 13px; }
 
-/* ---------- pausa entre módulos: foto de fondo bajo velo navy, todo en blanco ---------- */
-.pausa { position: relative; isolation: isolate; color: var(--blanco); min-height: calc(100vh / var(--z, 1) - var(--cab-h, 120px)); display: flex; flex-direction: column;
-  background-color: var(--sea); background-size: cover; background-position: center; }
-.pausa::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10, 16, 24, .5); } /* velo neutro parejo, sin degradado azul: solo para que el texto blanco se lea */
+/* ---------- pausa entre módulos: fondo blanco, sin foto; hairlines ---------- */
+.pausa { min-height: calc(100vh / var(--z, 1) - var(--cab-h, 120px)); display: flex; flex-direction: column; background: var(--blanco); }
 .pausa-dentro { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 64px var(--m) 72px; display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: center; }
-.pausa h1 { color: var(--blanco); font-size: clamp(56px, 7vw, 104px); }
-.pausa h2 { color: var(--blanco); font-size: clamp(24px, 2.6vw, 34px); margin-top: 6px; }
-.pausa .regla { background: var(--blanco); }
-.pausa .lead { font-size: 18px; max-width: 620px; color: var(--blanco); }
-.pausa .cambio { margin-top: 22px; max-width: 620px; padding: 16px 20px; border: 1px solid rgba(255, 255, 255, .6); font-size: 15px; color: var(--blanco); }
-/* escala: solo texto separado por hairlines, para que no parezcan botones */
-.escala-muestra { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--horizon); }
+.pausa h1 { font-size: clamp(56px, 7vw, 104px); }
+.pausa h2 { font-size: clamp(24px, 2.6vw, 34px); margin-top: 6px; }
+.pausa .lead { font-size: 18px; max-width: 620px; }
+.pausa .cambio { margin-top: 22px; max-width: 620px; padding: 16px 20px; box-shadow: inset 0 0 0 1px var(--hairline); font-size: 15px; color: var(--sea); }
+/* escala: solo texto con viñetas, para que no parezca botones */
+.escala-muestra { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--pizarra); }
 .escala-muestra span { display: inline-flex; align-items: center; gap: 9px; }
-.escala-muestra span::before { content: ''; width: 5px; height: 5px; background: var(--horizon); }
+.escala-muestra span::before { content: ''; width: 5px; height: 5px; background: var(--sky); }
 .pausa-acciones { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 40px; }
-.btn-blanco { background: var(--blanco); color: var(--sea); }
-.btn-blanco:hover { background: var(--sky20); }
-.btn-linea { color: var(--blanco); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6); }
-.btn-linea:hover { background: rgba(255, 255, 255, .08); }
-.indice { list-style: none; border-top: 1px solid rgba(255, 255, 255, .6); }
-.indice li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .6); font-size: 15px; color: var(--blanco); }
-.indice .num { font-family: 'Verlag', sans-serif; font-weight: 900; color: var(--blanco); font-size: 14px; }
+.indice { list-style: none; border-top: 1px solid var(--hairline); }
+.indice li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; color: var(--texto); }
+.indice .num { font-family: 'Verlag', sans-serif; font-weight: 900; color: var(--sky); font-size: 14px; }
 @media (max-width: 900px) {
-  .pausa::before { background: rgba(10, 16, 24, .6); }
-  .pausa-dentro { grid-template-columns: 1fr; gap: 40px; padding-top: 16px; }
+  .pausa-dentro { grid-template-columns: 1fr; gap: 40px; padding-top: 32px; }
   .pausa-acciones { flex-direction: column; }
   .pausa-acciones .btn { width: 100%; }
 }

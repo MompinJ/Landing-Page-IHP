@@ -4,12 +4,6 @@ import { CONFIG as CFG } from './config'
 import Desplegable from './Desplegable'
 import REACTIVOS from './reactivos.json'
 import logoColor from './assets/img/hutchison-ports-color.svg'
-import fotoA from './assets/img/pausa-A.jpg'
-import fotoB from './assets/img/pausa-B.jpg'
-import fotoC from './assets/img/pausa-C.jpg'
-import fotoD from './assets/img/pausa-D.jpg'
-
-const FOTO_PAUSA = { A: fotoA, B: fotoB, C: fotoC, D: fotoD }
 
 type Reactivo = { id: string; texto: string; dominio: string; pol: string }
 type Mod = 'A' | 'B' | 'C' | 'D'
@@ -366,14 +360,14 @@ export default function App() {
   }
 
   /** Pausa entre módulos: qué se terminó, qué sigue, cuánto toma y con qué escala se responde. */
-  /** Pausa antes de cada módulo: cabecera arriba, foto debajo; sin barra inferior, los botones van con el texto. */
+  /** Pausa antes de cada módulo: cabecera arriba, fondo blanco sin foto; sin barra inferior, los botones van con el texto. */
   function Pausa({ m }: { m: Mod }) {
     const gs = m === 'D' ? [] : grupos(m, datos)
     const escala = m === 'A' || m === 'B' ? FREC : m === 'C' ? ACU : null
     return (
       <>
       {cabecera(m === 'D' ? 'Para cerrar  ·  Preguntas abiertas' : 'Módulo ' + m + '  ·  ' + MOD[m].nombre)}
-      <main className="pausa" style={{ backgroundImage: `url(${FOTO_PAUSA[m]})` }}>
+      <main className="pausa">
         <div className="pausa-dentro">
           <div>
             <h1>{m === 'D' ? 'Para cerrar' : 'Módulo ' + m}</h1>
@@ -383,8 +377,8 @@ export default function App() {
             {m === 'C' && <p className="cambio"><b>Cambia la escala.</b> Hasta ahora respondiste con qué frecuencia te pasa algo; en este módulo indicarás qué tan de acuerdo estás con cada afirmación.</p>}
             {escala && <p className="escala-muestra" aria-label="Opciones de respuesta">{escala.map(o => <span key={o}>{o}</span>)}</p>}
             <div className="pausa-acciones">
-              <button className="btn btn-blanco" type="button" onClick={siguiente}>{m === 'D' ? 'Continuar' : 'Empezar módulo ' + m}</button>
-              <button className="btn btn-linea" type="button" onClick={() => ir(seq[Math.max(0, idx - 1)])}>Atrás</button>
+              <button className="btn btn-prim" type="button" onClick={siguiente}>{m === 'D' ? 'Continuar' : 'Empezar módulo ' + m}</button>
+              <button className="btn btn-sec" type="button" onClick={() => ir(seq[Math.max(0, idx - 1)])}>Atrás</button>
             </div>
           </div>
           <ol className="indice">
