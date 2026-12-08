@@ -95,15 +95,15 @@ button { cursor: pointer; background: none; }
 /* módulos: un bloque por pantalla. Cada opción lleva su palabra dentro, centrada. */
 .bloque { margin-top: 40px; }
 /* encabezado del bloque fijo bajo la cabecera: siempre se ve qué sección se responde */
-.bloque-cab { position: sticky; top: var(--cab-h, 120px); z-index: 4; background: var(--blanco); padding: 18px 0 14px; border-top: 1px solid var(--hairline); box-shadow: 0 1px 0 var(--hairline); }
+.bloque-cab { position: sticky; top: calc(var(--cab-h, 120px) - 1px); z-index: 6; background: var(--blanco); padding: 18px 0 14px; border-top: 1px solid var(--hairline); box-shadow: 0 1px 0 var(--hairline); }
 .bloque-cab h2 { font-size: 24px; }
 .bloque-cab .nota { font-size: 13px; color: var(--pizarra); margin-top: 4px; }
-.fila { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 46%); column-gap: 24px; row-gap: 14px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--hairline); }
+.fila { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 46%); column-gap: 20px; row-gap: 14px; align-items: center; padding: 20px 12px 20px 0; border-bottom: 1px solid var(--hairline); }
 .fila .id { font-family: 'Verlag', sans-serif; font-weight: 900; color: var(--sky); font-size: 15px; }
 .fila .txt { font-size: 16px; color: var(--texto); }
 .ops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .op { display: block; cursor: pointer; }
-.op span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; height: 100%; padding: 6px 8px;
+.op span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; height: 100%; padding: 14px 12px 8px;
   background: var(--vacio); color: var(--sea); transition: background .12s; }
 .op span { position: relative; }
 .op b { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
@@ -113,9 +113,9 @@ button { cursor: pointer; background: none; }
 /* la pregunta que contestan las teclas: su número en sky, sin bordes */
 /* la pregunta que contestan las teclas: fondo sky suave de lado a lado, clave en recuadro sky y números en sky */
 .fila { position: relative; isolation: isolate; }
-.fila::before { content: ''; position: absolute; inset: 0 calc(-1 * min(var(--m), 24px)); z-index: -1; background: transparent; transition: background .18s; }
+.fila::before { content: ''; position: absolute; inset: 0; z-index: -1; background: transparent; transition: background .18s; }
 .fila.activa::before { background: #E8F4FB; }
-.fila .id { justify-self: start; padding: 4px 8px; margin-left: -8px; transition: background .18s, color .18s; }
+.fila .id { justify-self: start; padding: 4px 8px; margin-left: 12px; transition: background .18s, color .18s; }
 .fila.activa .id { background: var(--sky); color: var(--blanco); }
 .fila.activa .op span { background: var(--blanco); }
 .fila.activa .op:hover span { background: #F1F4F8; }
