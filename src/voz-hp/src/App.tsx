@@ -2,7 +2,6 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { CONFIG as CFG } from './config'
 import Desplegable from './Desplegable'
-import { ChevronLeft, ChevronRight, List, Zap } from 'lucide-react'
 import REACTIVOS from './reactivos.json'
 import logoColor from './assets/img/hutchison-ports-color.svg'
 import fotoA from './assets/img/pausa-A.jpg'
@@ -19,8 +18,6 @@ type Paso = string
 type Estado = {
   paso: Paso; consentimiento: boolean; datos: Record<string, string>
   resp: Record<string, string>; abiertas: Record<string, string>; ultimo?: Paso
-  /** Modo rápido: una pregunta por pantalla, avanza sola al contestar. */
-  rapido?: boolean
 }
 
 // La marca (R) de C37 es para calificar, no para quien responde (instrumento, sección 3).
@@ -151,8 +148,6 @@ export default function App() {
   const [estado, setEstado] = useState<Estado>(inicial)
   const [dialogo, setDialogo] = useState<Dialogo | null>(null)
   const [msg, setMsg] = useState('')
-  // pregunta actual del modo rápido dentro del bloque (-1 = la primera sin contestar)
-  const [qi, setQi] = useState(-1)
 
   const { datos, resp, abiertas, paso } = estado
   const seq = secuencia(datos)
@@ -178,46 +173,31 @@ export default function App() {
   const cambia = (f: (e: Estado) => Estado) => setEstado(e => f(e))
   const ir = (p: Paso) => {
     cambia(e => ({ ...e, paso: p, ultimo: p !== 'bienvenida' && p !== 'cierre' ? p : e.ultimo }))
-    setMsg(''); setQi(-1); window.scrollTo(0, 0)
+    setMsg(''); window.scrollTo(0, 0)
   }
   const responde = (id: string, v: string) => { cambia(e => ({ ...e, resp: { ...e.resp, [id]: v } })) }
   const dato = (id: string, v: string) => cambia(e => ({ ...e, datos: { ...e.datos, [id]: v } }))
   const sigPaso = () => seq[Math.min(seq.length - 1, idx + 1)]
 
-  // ---------- modo rápido ----------
+  // ---------- teclado: 1 a 6 contestan la primera pregunta sin responder del bloque (C43: 0 a 9) ----------
   const enBloque = (pm === 'A' || pm === 'B' || pm === 'C') && pr !== undefined && pr !== 'intro'
   const gAct = enBloque ? grupos(pm as 'A' | 'B' | 'C', datos)[Number(pr)] : undefined
   const opsDe = (id: string) => id === 'C43' ? Array.from({ length: 11 }, (_, n) => String(n)) : (id[0] === 'C' ? ACU : FREC).concat([NA])
-  const qiAct = (() => {
-    if (!gAct) return 0
-    if (qi >= 0) return Math.min(qi, gAct.items.length - 1)
-    const k = gAct.items.findIndex(q => resp[q.id] === undefined)
-    return k < 0 ? 0 : k
-  })()
-  /** Contesta en modo rápido y pasa a la siguiente sin contestar; al cerrar el bloque, al siguiente paso. */
-  function eligeRapido(id: string, v: string) {
-    responde(id, v)
-    if (!gAct) return
-    const items = gAct.items
-    const k = items.findIndex(q => q.id === id)
-    const falta = (j: number) => j !== k && resp[items[j].id] === undefined
-    let sig = -1
-    for (let j = k + 1; j < items.length; j++) if (falta(j)) { sig = j; break }
-    if (sig < 0) for (let j = 0; j < k; j++) if (falta(j)) { sig = j; break }
-    setTimeout(() => { if (sig >= 0) setQi(sig); else ir(sigPaso()) }, 260)
-  }
+  const activa = gAct?.items.find(q => resp[q.id] === undefined)?.id
   useEffect(() => {
-    if (!estado.rapido || !gAct || dialogo) return
-    const q = gAct.items[qiAct]
+    if (!gAct || !activa || dialogo) return
     const k = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      const ops = opsDe(q.id)
-      if (/^[0-9]$/.test(e.key)) {
-        const n = Number(e.key)
-        const v = q.id === 'C43' ? String(n) : n >= 1 && n <= ops.length ? ops[n - 1] : null
-        if (v !== null) { e.preventDefault(); eligeRapido(q.id, v) }
-      } else if (e.key === 'ArrowLeft' && qiAct > 0) setQi(qiAct - 1)
-      else if (e.key === 'ArrowRight' && qiAct < gAct.items.length - 1) setQi(qiAct + 1)
+      if (e.metaKey || e.ctrlKey || e.altKey || !/^[0-9]$/.test(e.key)) return
+      const t = e.target as HTMLElement
+      if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && (t as HTMLInputElement).type === 'text'))) return
+      const n = Number(e.key), ops = opsDe(activa)
+      const v = activa === 'C43' ? String(n) : n >= 1 && n <= ops.length ? ops[n - 1] : null
+      if (v === null) return
+      e.preventDefault()
+      responde(activa, v)
+      const items = gAct.items, i = items.findIndex(q => q.id === activa)
+      const sig = items.slice(i + 1).find(q => resp[q.id] === undefined)
+      if (sig) requestAnimationFrame(() => document.getElementById('f-' + sig.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
     }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
   })
@@ -387,91 +367,43 @@ export default function App() {
     )
   }
 
-  /** Un bloque (dominio) del módulo por pantalla: en lista, o una pregunta a la vez en modo rápido. */
+  /** Un bloque (dominio) del módulo por pantalla. La pregunta que contestan las teclas muestra sus números. */
   function Bloque({ m, i }: { m: 'A' | 'B' | 'C'; i: number }) {
     const gs = grupos(m, datos)
     const g = gs[i]
     if (!g) return null
     const ultimo = i === gs.length - 1
-    const rapido = !!estado.rapido
-    const vista = (
-      <div className="vista" role="radiogroup" aria-label="Cómo quieres responder">
-        <button type="button" role="radio" aria-checked={!rapido} className={!rapido ? 'sel' : ''} onClick={() => cambia(e => ({ ...e, rapido: false }))}>
-          <List size={16} strokeWidth={2.4} aria-hidden="true" />Lista
-        </button>
-        <button type="button" role="radio" aria-checked={rapido} className={rapido ? 'sel' : ''} onClick={() => { setQi(-1); cambia(e => ({ ...e, rapido: true })) }}>
-          <Zap size={16} strokeWidth={2.4} aria-hidden="true" />Modo rápido
-        </button>
-      </div>
-    )
-    const opcion = (q: Reactivo, o: string, k: number, clase: string) => (
-      <label className={clase + (o === NA ? ' na' : '')} key={o}>
-        <input className="oculto" type="radio" name={q.id} value={o} checked={resp[q.id] === o} onChange={() => rapido ? eligeRapido(q.id, o) : responde(q.id, o)} />
-        <span>{clase === 'rap-op' && <kbd>{q.id === 'C43' ? o : k + 1}</kbd>}<b>{o}</b></span>
+    const opcion = (q: Reactivo, o: string, k: number) => (
+      <label className={'op' + (o === NA ? ' na' : '')} key={o}>
+        <input className="oculto" type="radio" name={q.id} value={o} checked={resp[q.id] === o} onChange={() => responde(q.id, o)} />
+        <span>{q.id !== 'C43' && <kbd aria-hidden="true">{k + 1}</kbd>}<b>{o}</b></span>
       </label>
     )
-    let cuerpo: ReactNode
-    if (rapido) {
-      const q = g.items[qiAct]
-      const n10 = q.id === 'C43'
-      cuerpo = (
-        <section className="rapido">
-          <h2 className="rap-bloque">{g.nombre}</h2>
-          <div className="rap-puntos" aria-label={'Pregunta ' + (qiAct + 1) + ' de ' + g.items.length}>
-            {g.items.map((x, k) => (
-              <button type="button" key={x.id} className={(k === qiAct ? 'actual ' : '') + (resp[x.id] !== undefined ? 'hecha' : '')} onClick={() => setQi(k)} aria-label={'Ir a la pregunta ' + (k + 1)} />
-            ))}
-          </div>
-          <div className="rap-tarjeta" key={q.id}>
-            <p className="rap-num">Pregunta {qiAct + 1} de {g.items.length}<span>{q.id}</span></p>
-            <h2 className="rap-txt" id={'t-' + q.id}>{q.texto}</h2>
-            <div className={'rap-ops' + (n10 ? ' diez' : '')} role="radiogroup" aria-labelledby={'t-' + q.id}>
-              {opsDe(q.id).map((o, k) => opcion(q, o, k, 'rap-op'))}
-            </div>
-            {n10 && <div className="escala10-pie"><span>0 = nada probable</span><span>10 = muy probable</span></div>}
-            <div className="rap-pie">
-              <button type="button" className="link-ic" disabled={qiAct === 0} onClick={() => setQi(qiAct - 1)}><ChevronLeft size={18} strokeWidth={2.4} aria-hidden="true" />Anterior</button>
-              <span className="rap-ayuda">{n10 ? 'Elige un número del 0 al 10' : 'También puedes usar las teclas 1 a ' + opsDe(q.id).length}</span>
-              <button type="button" className="link-ic" disabled={qiAct === g.items.length - 1} onClick={() => setQi(qiAct + 1)}>Saltar<ChevronRight size={18} strokeWidth={2.4} aria-hidden="true" /></button>
-            </div>
-          </div>
-        </section>
-      )
-    } else {
-      cuerpo = (
-        <section className="bloque">
-          <div className="bloque-cab">
-            <h2>{g.nombre}</h2>
-            {g.cond && <p className="nota">Aparece porque respondiste «Sí» en los datos de clasificación.</p>}
-          </div>
-          {g.items.map(q => (
-            <div className={'fila' + (q.id === 'C43' ? ' enps' : '')} id={'f-' + q.id} key={q.id}>
-              <span className="id">{q.id}</span><span className="txt" id={'t-' + q.id}>{q.texto}</span>
-              {q.id === 'C43'
-                ? <div className="escala10-wrap">
-                    <div className="escala10" role="radiogroup" aria-labelledby={'t-' + q.id}>{opsDe(q.id).map((o, k) => opcion(q, o, k, 'op'))}</div>
-                    <div className="escala10-pie"><span>0 = nada probable</span><span>10 = muy probable</span></div>
-                  </div>
-                : <div className="ops" role="radiogroup" aria-labelledby={'t-' + q.id}>{opsDe(q.id).map((o, k) => opcion(q, o, k, 'op'))}</div>}
-            </div>
-          ))}
-        </section>
-      )
-    }
     return (
       <>
         {cabecera('Módulo ' + m + '  ·  ' + MOD[m].nombre + '  ·  Bloque ' + (i + 1) + ' de ' + gs.length, nav(ultimo ? 'Terminar módulo ' + m : 'Siguiente bloque'))}
         <main className="pagina">
-          <div className="bloque-top">
-            <div>
-              <div className="tramos" aria-label={'Bloque ' + (i + 1) + ' de ' + gs.length}>
-                {gs.map((x, k) => <span key={x.nombre} className={k < i ? 'hecho' : k === i ? 'actual' : ''} title={x.nombre} />)}
-              </div>
-              <p className="intro">{MOD[m].intro}</p>
-            </div>
-            {vista}
+          <div className="tramos" aria-label={'Bloque ' + (i + 1) + ' de ' + gs.length}>
+            {gs.map((x, k) => <span key={x.nombre} className={k < i ? 'hecho' : k === i ? 'actual' : ''} title={x.nombre} />)}
           </div>
-          {cuerpo}
+          <p className="intro">{MOD[m].intro} <span className="teclas">También puedes contestar con las teclas {m === 'C' ? '1 a 6 (en C43, del 0 al 9)' : '1 a 6'}.</span></p>
+          <section className="bloque">
+            <div className="bloque-cab">
+              <h2>{g.nombre}</h2>
+              {g.cond && <p className="nota">Aparece porque respondiste «Sí» en los datos de clasificación.</p>}
+            </div>
+            {g.items.map(q => (
+              <div className={'fila' + (q.id === 'C43' ? ' enps' : '') + (q.id === activa ? ' activa' : '')} id={'f-' + q.id} key={q.id}>
+                <span className="id">{q.id}</span><span className="txt" id={'t-' + q.id}>{q.texto}</span>
+                {q.id === 'C43'
+                  ? <div className="escala10-wrap">
+                      <div className="escala10" role="radiogroup" aria-labelledby={'t-' + q.id}>{opsDe(q.id).map((o, k) => opcion(q, o, k))}</div>
+                      <div className="escala10-pie"><span>0 = nada probable</span><span>10 = muy probable</span></div>
+                    </div>
+                  : <div className="ops" role="radiogroup" aria-labelledby={'t-' + q.id}>{opsDe(q.id).map((o, k) => opcion(q, o, k))}</div>}
+              </div>
+            ))}
+          </section>
         </main>
       </>
     )
