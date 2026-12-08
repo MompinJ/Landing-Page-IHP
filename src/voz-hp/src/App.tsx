@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { CONFIG as CFG } from './config'
 import Desplegable from './Desplegable'
-import { Check, ChevronLeft, ChevronRight, List, Zap } from 'lucide-react'
+import { ChevronLeft, ChevronRight, List, Zap } from 'lucide-react'
 import REACTIVOS from './reactivos.json'
 import logoColor from './assets/img/hutchison-ports-color.svg'
 import fotoA from './assets/img/pausa-A.jpg'
@@ -356,37 +356,35 @@ export default function App() {
   }
 
   /** Pausa entre módulos: qué se terminó, qué sigue, cuánto toma y con qué escala se responde. */
+  /** Pausa antes de cada módulo: foto a pantalla completa, sin barras; los botones van con el texto. */
   function Pausa({ m }: { m: Mod }) {
-    const prev = ({ A: null, B: 'A', C: 'B', D: 'C' } as Record<Mod, string | null>)[m]
     const gs = m === 'D' ? [] : grupos(m, datos)
     const escala = m === 'A' || m === 'B' ? FREC : m === 'C' ? ACU : null
     return (
-      <>
-        {cabecera(m === 'D' ? 'Para cerrar  ·  Preguntas abiertas' : 'Módulo ' + m + '  ·  ' + MOD[m].nombre)}
-        <main className="pausa" style={{ backgroundImage: `url(${FOTO_PAUSA[m]})` }}>
-          <div className="pausa-dentro">
-            <div>
-              <p className="ojo">{prev ? <><Check size={16} strokeWidth={2.6} aria-hidden="true" />Terminaste el Módulo {prev}</> : 'Empiezan las preguntas'}</p>
-              <h1>{m === 'D' ? 'Para cerrar' : 'Módulo ' + m}</h1>
-              <h2>{MOD[m].nombre}</h2>
-              <div className="regla" />
-              <p className="lead">{MOD[m].intro}</p>
-              {m === 'C' && <p className="cambio"><b>Cambia la escala.</b> Hasta ahora respondiste con qué frecuencia te pasa algo; en este módulo indicarás qué tan de acuerdo estás con cada afirmación.</p>}
-              {escala && (
-                <div className="escala-muestra" aria-label="Opciones de respuesta">
-                  {escala.map(o => <span key={o}>{o}</span>)}
-                </div>
-              )}
+      <main className="pausa" style={{ backgroundImage: `url(${FOTO_PAUSA[m]})` }}>
+        <div className="pausa-marca">
+          <img src={logoColor} alt="Hutchison Ports" /><span className="sep" /><span className="nom">VOZ HP</span>
+        </div>
+        <div className="pausa-dentro">
+          <div>
+            <h1>{m === 'D' ? 'Para cerrar' : 'Módulo ' + m}</h1>
+            <h2>{MOD[m].nombre}</h2>
+            <div className="regla" />
+            <p className="lead">{MOD[m].intro}</p>
+            {m === 'C' && <p className="cambio"><b>Cambia la escala.</b> Hasta ahora respondiste con qué frecuencia te pasa algo; en este módulo indicarás qué tan de acuerdo estás con cada afirmación.</p>}
+            {escala && <p className="escala-muestra" aria-label="Opciones de respuesta">{escala.map(o => <span key={o}>{o}</span>)}</p>}
+            <div className="pausa-acciones">
+              <button className="btn btn-blanco" type="button" onClick={siguiente}>{m === 'D' ? 'Continuar' : 'Empezar módulo ' + m}</button>
+              <button className="btn btn-linea" type="button" onClick={() => ir(seq[Math.max(0, idx - 1)])}>Atrás</button>
             </div>
-            <ol className="indice">
-              {m === 'D'
-                ? abiertasQ().map((q, i) => <li key={q.id}><span className="num">{String(i + 1).padStart(2, '0')}</span><span>{q.texto}</span></li>)
-                : gs.map((g, i) => <li key={g.nombre}><span className="num">{String(i + 1).padStart(2, '0')}</span><span>{g.nombre}</span></li>)}
-            </ol>
           </div>
-        </main>
-        {nav(m === 'D' ? 'Continuar' : 'Empezar módulo ' + m)}
-      </>
+          <ol className="indice">
+            {m === 'D'
+              ? abiertasQ().map((q, i) => <li key={q.id}><span className="num">{String(i + 1).padStart(2, '0')}</span><span>{q.texto}</span></li>)
+              : gs.map((g, i) => <li key={g.nombre}><span className="num">{String(i + 1).padStart(2, '0')}</span><span>{g.nombre}</span></li>)}
+          </ol>
+        </div>
+      </main>
     )
   }
 
