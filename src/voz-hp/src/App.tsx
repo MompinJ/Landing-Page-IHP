@@ -2,6 +2,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { CONFIG as CFG } from './config'
 import Desplegable from './Desplegable'
+import { Check } from 'lucide-react'
 import REACTIVOS from './reactivos.json'
 import logoColor from './assets/img/hutchison-ports-color.svg'
 import fotoA from './assets/img/pausa-A.jpg'
@@ -323,7 +324,7 @@ export default function App() {
         <main className="pausa" style={{ backgroundImage: `url(${FOTO_PAUSA[m]})` }}>
           <div className="pausa-dentro">
             <div>
-              <p className="ojo">{prev ? '✓  Terminaste el Módulo ' + prev : 'Empiezan las preguntas'}</p>
+              <p className="ojo">{prev ? <><Check size={16} strokeWidth={2.6} aria-hidden="true" />Terminaste el Módulo {prev}</> : 'Empiezan las preguntas'}</p>
               <h1>{m === 'D' ? 'Para cerrar' : 'Módulo ' + m}</h1>
               <h2>{MOD[m].nombre}</h2>
               <div className="regla" />

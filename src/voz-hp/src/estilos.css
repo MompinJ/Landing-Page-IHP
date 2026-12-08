@@ -135,7 +135,7 @@ button { cursor: pointer; background: none; }
 .pausa::before { content: ''; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(0, 46, 109, .94) 0%, rgba(0, 46, 109, .86) 45%, rgba(0, 46, 109, .55) 100%); }
 .pausa-dentro { max-width: 1440px; margin: 0 auto; padding: 72px var(--m) 160px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: start; }
-.pausa .ojo { font-size: 14px; font-weight: 600; color: var(--blanco); letter-spacing: .02em; }
+.pausa .ojo { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--blanco); letter-spacing: .02em; }
 .pausa h1 { color: var(--blanco); font-size: clamp(56px, 7vw, 96px); margin-top: 18px; }
 .pausa h2 { color: var(--blanco); font-size: clamp(24px, 2.6vw, 34px); margin-top: 6px; }
 .pausa .regla { background: var(--blanco); }

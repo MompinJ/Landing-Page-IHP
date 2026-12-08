@@ -1,11 +1,8 @@
 /** Pantalla de entrada: responder la encuesta (anónimo) o entrar a la administración. */
+import { ArrowRight } from 'lucide-react'
 import logoColor from './assets/img/hutchison-ports-color.svg'
 
-const Flecha = () => (
-  <svg className="flecha" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
+const Flecha = () => <ArrowRight className="flecha" size={22} strokeWidth={2.2} aria-hidden="true" />
 
 export default function Menu({ enCurso }: { enCurso: boolean }) {
   return (
@@ -25,7 +22,7 @@ export default function Menu({ enCurso }: { enCurso: boolean }) {
             <a className="opcion" href="#admin">
               <span>
                 <strong>Administración</strong>
-                <small>Resultados e informes. Solo para RH y el Comité VOZ HP.</small>
+                <small>Respuestas y PDF. Solo para RH y el Comité VOZ HP.</small>
               </span>
               <Flecha />
             </a>

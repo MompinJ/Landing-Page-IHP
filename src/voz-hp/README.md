@@ -29,10 +29,8 @@ la fila en un `.json` en vez de mandarla.
 Entra con una cuenta de Supabase Auth (correo y contraseña). Solo ve datos una cuenta confirmada cuyo correo
 esté en `private.voz_admins` (ver el final de `supabase/voz-hp.sql`). Código en `src/admin/`:
 
-- **Resultados**: cifras generales, alertas de violencia laboral, prioridades y fortalezas, índice de riesgo por
-  dominio (A y B), distribución favorable/neutral/desfavorable por dimensión (C), eNPS y comparación por grupo
-  (grupos con menos de 8 respuestas se ocultan). Cálculo en `src/admin/calculo.ts`, según la sección 6 del instrumento.
-- **Respuestas**: una fila por encuesta con folio al azar; cada una abre el detalle de lo que contestó, pregunta por
-  pregunta, con su calificación.
-- **Comentarios**: las preguntas abiertas, sin folio.
-- **PDF**: el resumen, una respuesta o todas, por la impresión del navegador («Guardar como PDF»), en A4.
+- **Lista**: una fila por persona, con folio al azar, fecha, nivel, antigüedad, turno, género y cuántas preguntas contestó.
+- **Detalle**: lo que contestó cada persona, pregunta por pregunta, y sus respuestas abiertas.
+- **PDF**: una respuesta o todas, por la impresión del navegador («Guardar como PDF»), en A4.
+- Iconos de `lucide-react` 0.487.0, la misma versión del Gateway. La calificación del instrumento está en la vista
+  `voz_respuestas_largo` de Supabase.

@@ -4,7 +4,7 @@
       "slug": "voz-hp",
       "title": "VOZ HP",
       "subtitle": "Encuesta de ambiente y clima laboral, Hutchison Ports",
-      "description": "El instrumento VOZ HP rev1 como página web, con un menú de entrada: responder la encuesta de forma anónima (consentimiento, datos opcionales, Módulos A, B y C con un bloque por pantalla y pausas con foto, preguntas abiertas y cierre) o entrar a la administración, que con cuenta de Supabase muestra los resultados calificados según el instrumento (riesgo por dominio, clima por dimensión, eNPS, alertas y comparación por grupo), el detalle de cada respuesta anónima por folio y los PDF. React, un solo HTML autocontenido.",
+      "description": "El instrumento VOZ HP rev1 como página web, con un menú de entrada: responder la encuesta de forma anónima (consentimiento, datos opcionales, Módulos A, B y C con un bloque por pantalla y pausas con foto, preguntas abiertas y cierre) o entrar a la administración, que con cuenta de Supabase lista a cada persona por folio con lo que contestó y lo descarga en PDF. React, un solo HTML autocontenido.",
       "date": "2026-12",
       "tags": [
         "Hutchison Ports",

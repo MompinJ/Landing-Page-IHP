@@ -2,9 +2,9 @@
  * Desplegable — el dropdown personalizado del Gateway (EditorialSelect de Comunidad,
  * FrontendGateway/apps/web/src/features/comunidad/shared/components/editorial/FormControls.tsx)
  * adaptado a VOZ HP: misma pinta (Montserrat, navy/sky, hairlines, sin radio, sombra navy
- * translúcida, elegida con barra sky + negrita + palomita), sin motion ni lucide para que
- * todo quepa en un solo index.html. Teclado: flechas, Inicio/Fin, Enter/Espacio y Escape.
+ * translúcida, elegida con barra sky + negrita + palomita), sin motion; iconos de lucide como el Gateway. Teclado: flechas, Inicio/Fin, Enter/Espacio y Escape.
  */
+import { Check, ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 type Props = {
@@ -73,9 +73,7 @@ export default function Desplegable({ id, etiquetaId, valor, opciones, alCambiar
         onClick={() => (abierto ? setAbierto(false) : abrir())} onKeyDown={teclas}
       >
         <span className={tiene ? 'valor' : 'vacio'}>{tiene ? valor : placeholder}</span>
-        <svg className="flecha" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <ChevronDown className="flecha" size={16} strokeWidth={2.4} aria-hidden="true" />
       </button>
       {abierto && (
         <div ref={menu} className={'desp-menu' + (arriba ? ' arriba' : '')}>
@@ -90,9 +88,7 @@ export default function Desplegable({ id, etiquetaId, valor, opciones, alCambiar
                 >
                   <span className={o ? '' : 'vacio'}>{o || placeholder}</span>
                   {sel && (
-                    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <Check size={15} strokeWidth={2.8} aria-hidden="true" />
                   )}
                 </div>
               )

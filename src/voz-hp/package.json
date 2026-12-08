@@ -10,9 +10,18 @@
     "build": "tsc --noEmit && vite build",
     "zip": "npm run build && node scripts/empaquetar.mjs"
   },
-  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "dependencies": {
+    "lucide-react": "0.487.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "devDependencies": {
-    "@types/react": "^18.3.12", "@types/react-dom": "^18.3.1", "@vitejs/plugin-react": "^4.7.0",
-    "playwright": "^1.56.0", "typescript": "~5.9.3", "vite": "^6.4.3", "vite-plugin-singlefile": "^2.3.3"
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "playwright": "^1.56.0",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.3",
+    "vite-plugin-singlefile": "^2.3.3"
   }
 }
