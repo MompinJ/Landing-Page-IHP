@@ -30,4 +30,19 @@ function Raiz() {
   return <Menu enCurso={enCurso()} />
 }
 
+/**
+ * Pantallas grandes: la página se diseñó a 1440 px. Arriba de eso crece en proporción (zoom) en lugar de
+ * quedarse chica en medio; --z deja que las alturas de pantalla completa (100vh) se corrijan.
+ * Al imprimir se quita, para que los PDF salgan a tamaño real.
+ */
+const BASE = 1440
+function escala(z = Math.min(2, Math.max(1, innerWidth / BASE))) {
+  const r = document.documentElement
+  r.style.setProperty('zoom', String(z)); r.style.setProperty('--z', String(z))
+}
+escala()
+addEventListener('resize', () => escala())
+addEventListener('beforeprint', () => escala(1))
+addEventListener('afterprint', () => escala())
+
 createRoot(document.getElementById('app')!).render(<Raiz />)
