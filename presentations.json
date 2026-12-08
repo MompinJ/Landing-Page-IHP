@@ -1,6 +1,23 @@
 {
   "presentations": [
     {
+      "slug": "voz-hp",
+      "title": "VOZ HP",
+      "subtitle": "Encuesta de ambiente y clima laboral, Hutchison Ports",
+      "description": "El instrumento VOZ HP rev1 como página web: consentimiento, datos de clasificación opcionales, Módulos A (riesgo psicosocial, NOM-035), B (entorno organizacional) y C (clima laboral) con un bloque por pantalla y una pausa con foto antes de cada módulo, preguntas abiertas y cierre. Guarda el borrador en el navegador y manda cada encuesta, anónima, a Supabase (solo inserción). React, un solo HTML autocontenido.",
+      "date": "2026-12",
+      "tags": [
+        "Hutchison Ports",
+        "RH",
+        "NOM-035",
+        "Encuesta",
+        "React",
+        "Supabase"
+      ],
+      "accent": "#002E6D",
+      "path": "presentations/voz-hp/index.html"
+    },
+    {
       "slug": "proyecto-redes",
       "title": "Red de campus multisede",
       "subtitle": "Proyecto final, Diseño de Redes, UCC",

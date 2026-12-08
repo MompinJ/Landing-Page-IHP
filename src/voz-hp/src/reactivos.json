@@ -1,0 +1,630 @@
+[
+ {
+  "id": "A1",
+  "texto": "Mi espacio de trabajo tiene iluminación, temperatura y ruido que me permiten trabajar con comodidad.",
+  "dominio": "Condiciones en el ambiente",
+  "pol": "−"
+ },
+ {
+  "id": "A2",
+  "texto": "Cuento con equipo, mobiliario y herramientas en buen estado para hacer mi trabajo.",
+  "dominio": "Condiciones en el ambiente",
+  "pol": "−"
+ },
+ {
+  "id": "A3",
+  "texto": "En mi trabajo estoy expuesto(a) a situaciones que ponen en riesgo mi integridad física.",
+  "dominio": "Condiciones en el ambiente",
+  "pol": "+"
+ },
+ {
+  "id": "A4",
+  "texto": "Las instalaciones (baños, comedor, áreas comunes) están limpias y en buenas condiciones.",
+  "dominio": "Condiciones en el ambiente",
+  "pol": "−"
+ },
+ {
+  "id": "A5",
+  "texto": "Conozco y puedo aplicar las medidas de seguridad de mi puesto (equipo de protección, rutas de evacuación, protocolos).",
+  "dominio": "Condiciones en el ambiente",
+  "pol": "−"
+ },
+ {
+  "id": "A6",
+  "texto": "Tengo más trabajo del que puedo terminar dentro de mi horario.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A7",
+  "texto": "Debo trabajar con prisa o a un ritmo acelerado para cumplir con lo que se me pide.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A8",
+  "texto": "Mi trabajo me exige estar atento(a) a muchos detalles al mismo tiempo.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A9",
+  "texto": "Los plazos que me dan para entregar mi trabajo son realistas.",
+  "dominio": "Carga de trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "A10",
+  "texto": "Mis decisiones o errores pueden tener consecuencias graves para la empresa o para otras personas.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A11",
+  "texto": "Recibo instrucciones o prioridades que se contradicen entre sí.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A12",
+  "texto": "Se me pide hacer cosas que van en contra de mis principios o de lo que considero correcto.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A13",
+  "texto": "Mi trabajo me exige lidiar con emociones intensas de otras personas (enojo, quejas, sufrimiento).",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A14",
+  "texto": "Termino mi jornada con agotamiento emocional por causa del trabajo.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A15",
+  "texto": "Tengo tiempo suficiente para hacer mis tareas con la calidad que quiero.",
+  "dominio": "Carga de trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "A16",
+  "texto": "Puedo decidir cómo organizar mi trabajo del día.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A17",
+  "texto": "Puedo influir en el orden y el ritmo con que hago mis tareas.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A18",
+  "texto": "Me consultan antes de hacer cambios que afectan mi trabajo.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A19",
+  "texto": "Cuando hay cambios en mi área, me explican con anticipación qué cambia y por qué.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A20",
+  "texto": "Mi trabajo me permite aprender y desarrollar nuevas habilidades.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A21",
+  "texto": "Veo posibilidades reales de crecer o ascender en HP.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A22",
+  "texto": "Recibo la capacitación que necesito para hacer bien mi trabajo.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A23",
+  "texto": "Puedo aportar ideas sobre cómo mejorar mi trabajo y son escuchadas.",
+  "dominio": "Falta de control",
+  "pol": "−"
+ },
+ {
+  "id": "A24",
+  "texto": "Trabajo más horas de las que establece mi jornada.",
+  "dominio": "Jornada de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A25",
+  "texto": "Me piden quedarme o conectarme fuera de mi horario.",
+  "dominio": "Jornada de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A26",
+  "texto": "Puedo tomar mis descansos y pausas durante la jornada.",
+  "dominio": "Jornada de trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "A27",
+  "texto": "Puedo disfrutar mis días de descanso y vacaciones sin que me contacten por trabajo.",
+  "dominio": "Jornada de trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "A28",
+  "texto": "Me avisan con suficiente anticipación mis turnos, rotaciones o cambios de horario.",
+  "dominio": "Jornada de trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "A29",
+  "texto": "Mi horario de trabajo me dificulta atender a mi familia o mis asuntos personales.",
+  "dominio": "Interferencia trabajo-familia",
+  "pol": "+"
+ },
+ {
+  "id": "A30",
+  "texto": "Pienso en el trabajo cuando estoy en casa y me cuesta desconectarme.",
+  "dominio": "Interferencia trabajo-familia",
+  "pol": "+"
+ },
+ {
+  "id": "A31",
+  "texto": "Mi familia o mis amistades me reclaman por el tiempo que dedico al trabajo.",
+  "dominio": "Interferencia trabajo-familia",
+  "pol": "+"
+ },
+ {
+  "id": "A32",
+  "texto": "Mis responsabilidades personales o de cuidado me dificultan cumplir con mi trabajo.",
+  "dominio": "Interferencia trabajo-familia",
+  "pol": "+"
+ },
+ {
+  "id": "A33",
+  "texto": "Cuando necesito un permiso por una razón personal importante, me lo conceden.",
+  "dominio": "Interferencia trabajo-familia",
+  "pol": "−"
+ },
+ {
+  "id": "A34",
+  "texto": "Mi jefe(a) me deja claro qué se espera de mí y cuáles son mis funciones.",
+  "dominio": "Liderazgo",
+  "pol": "−"
+ },
+ {
+  "id": "A35",
+  "texto": "Mi jefe(a) me trata con respeto y dignidad.",
+  "dominio": "Liderazgo",
+  "pol": "−"
+ },
+ {
+  "id": "A36",
+  "texto": "Mi jefe(a) me apoya cuando tengo un problema en el trabajo.",
+  "dominio": "Liderazgo",
+  "pol": "−"
+ },
+ {
+  "id": "A37",
+  "texto": "Mi jefe(a) reparte el trabajo de forma justa entre el equipo.",
+  "dominio": "Liderazgo",
+  "pol": "−"
+ },
+ {
+  "id": "A38",
+  "texto": "Mis compañeros(as) colaboran conmigo cuando lo necesito.",
+  "dominio": "Relaciones en el trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "A39",
+  "texto": "En mi equipo hay conflictos que afectan nuestro trabajo.",
+  "dominio": "Relaciones en el trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A40",
+  "texto": "Me siento excluido(a) o aislado(a) por mis compañeros(as).",
+  "dominio": "Relaciones en el trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "A41",
+  "texto": "En los últimos 12 meses me han gritado, humillado, ridiculizado o descalificado en mi trabajo.",
+  "dominio": "Violencia laboral",
+  "pol": "+"
+ },
+ {
+  "id": "A42",
+  "texto": "He sido víctima de acoso u hostigamiento (sexual o de otro tipo) en mi trabajo.",
+  "dominio": "Violencia laboral",
+  "pol": "+"
+ },
+ {
+  "id": "A43",
+  "texto": "Me han amenazado o presionado de forma indebida (por ejemplo, con perder el empleo o el horario).",
+  "dominio": "Violencia laboral",
+  "pol": "+"
+ },
+ {
+  "id": "A44",
+  "texto": "He presenciado actos de violencia o maltrato hacia otras personas en mi centro de trabajo.",
+  "dominio": "Violencia laboral",
+  "pol": "+"
+ },
+ {
+  "id": "AS1",
+  "grupo": "Personal con gente a cargo",
+  "texto": "Me cuesta lograr que mi equipo cumpla con sus tareas en tiempo y forma.",
+  "dominio": "Relaciones en el trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "AS2",
+  "grupo": "Personal con gente a cargo",
+  "texto": "Las personas que superviso respetan mi autoridad.",
+  "dominio": "Relaciones en el trabajo",
+  "pol": "−"
+ },
+ {
+  "id": "AS3",
+  "grupo": "Personal con gente a cargo",
+  "texto": "Tengo que resolver conflictos entre mi equipo sin el apoyo que necesito.",
+  "dominio": "Relaciones en el trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "AS4",
+  "grupo": "Personal con gente a cargo",
+  "texto": "Me siento sobrecargado(a) por las responsabilidades de coordinar a otras personas.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "AC1",
+  "grupo": "Atención a clientes o usuarios",
+  "texto": "Atiendo a personas que me tratan con agresividad o falta de respeto.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "AC2",
+  "grupo": "Atención a clientes o usuarios",
+  "texto": "Debo ocultar lo que siento para atender bien a clientes o usuarios.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "AC3",
+  "grupo": "Atención a clientes o usuarios",
+  "texto": "Atiendo a personas en situaciones de sufrimiento, enfermedad o pérdida.",
+  "dominio": "Carga de trabajo",
+  "pol": "+"
+ },
+ {
+  "id": "AC4",
+  "grupo": "Atención a clientes o usuarios",
+  "texto": "Cuando un cliente o usuario me agrede, cuento con respaldo de HP.",
+  "dominio": "Violencia laboral",
+  "pol": "−"
+ },
+ {
+  "id": "B1",
+  "texto": "Me explican con claridad cómo se evalúa mi desempeño.",
+  "dominio": "Reconocimiento del desempeño",
+  "pol": "−"
+ },
+ {
+  "id": "B2",
+  "texto": "Recibo retroalimentación oportuna sobre mi trabajo.",
+  "dominio": "Reconocimiento del desempeño",
+  "pol": "−"
+ },
+ {
+  "id": "B3",
+  "texto": "Cuando hago bien mi trabajo, me lo reconocen.",
+  "dominio": "Reconocimiento del desempeño",
+  "pol": "−"
+ },
+ {
+  "id": "B4",
+  "texto": "Mi sueldo y mis prestaciones son justos para mi trabajo y mis responsabilidades.",
+  "dominio": "Reconocimiento del desempeño",
+  "pol": "−"
+ },
+ {
+  "id": "B5",
+  "texto": "Los reconocimientos y ascensos se otorgan con criterios claros y parejos.",
+  "dominio": "Reconocimiento del desempeño",
+  "pol": "−"
+ },
+ {
+  "id": "B6",
+  "texto": "Mi esfuerzo se valora aunque el resultado no siempre sea el esperado.",
+  "dominio": "Reconocimiento del desempeño",
+  "pol": "−"
+ },
+ {
+  "id": "B7",
+  "texto": "Me siento parte de HP.",
+  "dominio": "Pertenencia e inestabilidad",
+  "pol": "−"
+ },
+ {
+  "id": "B8",
+  "texto": "Me siento orgulloso(a) de trabajar en HP.",
+  "dominio": "Pertenencia e inestabilidad",
+  "pol": "−"
+ },
+ {
+  "id": "B9",
+  "texto": "Siento que mi trabajo contribuye a los objetivos de HP.",
+  "dominio": "Pertenencia e inestabilidad",
+  "pol": "−"
+ },
+ {
+  "id": "B10",
+  "texto": "Temo perder mi empleo en los próximos meses.",
+  "dominio": "Pertenencia e inestabilidad",
+  "pol": "+"
+ },
+ {
+  "id": "B11",
+  "texto": "Mi tipo de contratación me da seguridad para planear mi futuro.",
+  "dominio": "Pertenencia e inestabilidad",
+  "pol": "−"
+ },
+ {
+  "id": "B12",
+  "texto": "Me preocupa que mis condiciones de trabajo empeoren sin previo aviso.",
+  "dominio": "Pertenencia e inestabilidad",
+  "pol": "+"
+ },
+ {
+  "id": "C1",
+  "texto": "Recibo a tiempo la información que necesito para trabajar.",
+  "dominio": "Comunicación y transparencia"
+ },
+ {
+  "id": "C2",
+  "texto": "Entiendo los objetivos y prioridades de mi área.",
+  "dominio": "Comunicación y transparencia"
+ },
+ {
+  "id": "C3",
+  "texto": "La Gerencia General comunica con claridad hacia dónde va la organización.",
+  "dominio": "Comunicación y transparencia"
+ },
+ {
+  "id": "C4",
+  "texto": "Puedo expresar mi opinión aunque difiera de la de mi jefe(a).",
+  "dominio": "Comunicación y transparencia"
+ },
+ {
+  "id": "C5",
+  "texto": "Existen canales para plantear dudas, quejas o sugerencias, y funcionan.",
+  "dominio": "Comunicación y transparencia"
+ },
+ {
+  "id": "C6",
+  "texto": "En mi área trabajamos con un objetivo común.",
+  "dominio": "Trabajo en equipo"
+ },
+ {
+  "id": "C7",
+  "texto": "Las distintas áreas de HP colaboran entre sí sin fricciones.",
+  "dominio": "Trabajo en equipo"
+ },
+ {
+  "id": "C8",
+  "texto": "En mi equipo se comparte el conocimiento y la información.",
+  "dominio": "Trabajo en equipo"
+ },
+ {
+  "id": "C9",
+  "texto": "Los conflictos en mi equipo se resuelven de manera constructiva.",
+  "dominio": "Trabajo en equipo"
+ },
+ {
+  "id": "C10",
+  "texto": "Confío en las decisiones de la alta dirección.",
+  "dominio": "Confianza y liderazgo directivo"
+ },
+ {
+  "id": "C11",
+  "texto": "La Gerencia General cumple lo que promete.",
+  "dominio": "Confianza y liderazgo directivo"
+ },
+ {
+  "id": "C12",
+  "texto": "Los líderes de HP predican con el ejemplo.",
+  "dominio": "Confianza y liderazgo directivo"
+ },
+ {
+  "id": "C13",
+  "texto": "Mi jefe(a) directo(a) genera confianza en el equipo.",
+  "dominio": "Confianza y liderazgo directivo"
+ },
+ {
+  "id": "C14",
+  "texto": "Las decisiones que me afectan se toman con criterios justos y transparentes.",
+  "dominio": "Confianza y liderazgo directivo"
+ },
+ {
+  "id": "C15",
+  "texto": "Conozco los valores de HP.",
+  "dominio": "Cultura, valores y ética"
+ },
+ {
+  "id": "C16",
+  "texto": "En HP se actúa de acuerdo con sus valores.",
+  "dominio": "Cultura, valores y ética"
+ },
+ {
+  "id": "C17",
+  "texto": "Puedo reportar una conducta indebida sin temor a represalias.",
+  "dominio": "Cultura, valores y ética"
+ },
+ {
+  "id": "C18",
+  "texto": "Conozco el protocolo para atender violencia laboral, acoso y discriminación, y confío en él.",
+  "dominio": "Cultura, valores y ética"
+ },
+ {
+  "id": "C19",
+  "texto": "Las quejas por conductas indebidas se atienden con imparcialidad.",
+  "dominio": "Cultura, valores y ética"
+ },
+ {
+  "id": "C20",
+  "texto": "En HP se me trata con equidad, sin importar mi género, edad, origen, discapacidad, orientación sexual o creencias.",
+  "dominio": "Diversidad, equidad e inclusión"
+ },
+ {
+  "id": "C21",
+  "texto": "Mujeres y hombres tienen las mismas oportunidades de desarrollo en HP.",
+  "dominio": "Diversidad, equidad e inclusión"
+ },
+ {
+  "id": "C22",
+  "texto": "Mi opinión se toma en cuenta igual que la de cualquier otra persona de mi equipo.",
+  "dominio": "Diversidad, equidad e inclusión"
+ },
+ {
+  "id": "C23",
+  "texto": "Los espacios y herramientas de trabajo son accesibles para todas las personas.",
+  "dominio": "Diversidad, equidad e inclusión"
+ },
+ {
+  "id": "C24",
+  "texto": "Me siento seguro(a) de ser yo mismo(a) en mi trabajo.",
+  "dominio": "Diversidad, equidad e inclusión"
+ },
+ {
+  "id": "C25",
+  "texto": "HP se preocupa por mi bienestar físico y mental.",
+  "dominio": "Bienestar y salud"
+ },
+ {
+  "id": "C26",
+  "texto": "Conozco los programas de apoyo (salud, atención psicológica, orientación) que HP ofrece.",
+  "dominio": "Bienestar y salud"
+ },
+ {
+  "id": "C27",
+  "texto": "Puedo equilibrar mi vida laboral y mi vida personal.",
+  "dominio": "Bienestar y salud"
+ },
+ {
+  "id": "C28",
+  "texto": "Inicio mi semana de trabajo con energía y motivación.",
+  "dominio": "Bienestar y salud"
+ },
+ {
+  "id": "C29",
+  "texto": "Puedo pedir apoyo por una situación personal difícil sin que eso me perjudique.",
+  "dominio": "Bienestar y salud"
+ },
+ {
+  "id": "C30",
+  "texto": "Se me alienta a proponer nuevas formas de hacer las cosas.",
+  "dominio": "Innovación y mejora continua"
+ },
+ {
+  "id": "C31",
+  "texto": "En HP se aprende de los errores en lugar de buscar culpables.",
+  "dominio": "Innovación y mejora continua"
+ },
+ {
+  "id": "C32",
+  "texto": "Los procesos de mi área se revisan periódicamente para mejorarlos.",
+  "dominio": "Innovación y mejora continua"
+ },
+ {
+  "id": "C33",
+  "texto": "Cuento con las herramientas tecnológicas adecuadas para mi trabajo.",
+  "dominio": "Innovación y mejora continua"
+ },
+ {
+  "id": "C34",
+  "texto": "Estoy dispuesto(a) a hacer un esfuerzo extra por HP.",
+  "dominio": "Compromiso y retención"
+ },
+ {
+  "id": "C35",
+  "texto": "Veo mi futuro profesional en HP.",
+  "dominio": "Compromiso y retención"
+ },
+ {
+  "id": "C36",
+  "texto": "HP es un buen lugar para trabajar en comparación con otras empresas.",
+  "dominio": "Compromiso y retención"
+ },
+ {
+  "id": "C37",
+  "texto": "(R) Con frecuencia pienso en buscar trabajo en otra empresa.",
+  "dominio": "Compromiso y retención"
+ },
+ {
+  "id": "C38",
+  "texto": "Los procesos de mi área están claros y documentados.",
+  "dominio": "Procesos y recursos"
+ },
+ {
+  "id": "C39",
+  "texto": "Hay personal suficiente en mi área para cumplir las metas.",
+  "dominio": "Procesos y recursos"
+ },
+ {
+  "id": "C40",
+  "texto": "Los trámites internos (permisos, compras, solicitudes) son ágiles.",
+  "dominio": "Procesos y recursos"
+ },
+ {
+  "id": "C41",
+  "texto": "Mi nómina y mis pagos se realizan de forma correcta y puntual.",
+  "dominio": "Procesos y recursos"
+ },
+ {
+  "id": "C42",
+  "texto": "En general, estoy satisfecho(a) con mi trabajo en HP.",
+  "dominio": "Global"
+ },
+ {
+  "id": "C43",
+  "texto": "En una escala de 0 a 10, ¿qué tan probable es que recomiendes a HP como lugar de trabajo a un familiar o amigo?",
+  "dominio": "Global eNPS o Índice neto de Recomendación del Empleado."
+ },
+ {
+  "id": "C44",
+  "texto": "Dentro de un año me veo trabajando en HP.",
+  "dominio": "Global"
+ },
+ {
+  "id": "D1",
+  "texto": "¿Qué es lo mejor de trabajar en HP?"
+ },
+ {
+  "id": "D2",
+  "texto": "¿Qué es lo primero que cambiarías para mejorar tu día a día en el trabajo?"
+ },
+ {
+  "id": "D3",
+  "texto": "¿Qué necesitas de tu jefe(a) inmediato(a) o de la Gerencia de área que hoy no recibes?"
+ },
+ {
+  "id": "D4",
+  "texto": "¿Hay algo más que quieras que sepamos? (No escribas nombres de personas.)"
+ }
+]

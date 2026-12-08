@@ -139,6 +139,7 @@ Campos `subtitle`, `description`, `date`, `tags`, `accent`, `theme` son opcional
 
 | Slug | Titulo |
 |---|---|
+| `voz-hp` | VOZ HP — encuesta de ambiente y clima laboral de Hutchison Ports (instrumento rev1: Módulos A, B y C, un bloque por pantalla, pausas con foto, preguntas abiertas y cierre). Manda cada encuesta anónima a Supabase, al mismo proyecto que los marcadores, pero solo con permiso de INSERTAR: esquema y calificación en `src/voz-hp/supabase/voz-hp.sql`. Fuente en `src/voz-hp` (compilar y copiar `dist/index.html` a `presentations/voz-hp/`) |
 | `check-eat-movil` | Check-Eat Móvil — app del paciente para Construcción y Pruebas de Sistemas de Software (UCC), sistema de diseño de Check-Eat, teléfonos interactivos (21 slides, React). Publicada en `presentations/check-eat/` (la ruta vieja `check-eat-movil/` redirige). Fuente en `src/check-eat-movil` (compilar y copiar `dist/index.html` a `presentations/check-eat/`) |
 | `cierre-sap-s4hana` | Cierre del proyecto SAP S/4HANA — Meridian Motors Group, Unidad 5 de Evaluacion y gestion de proyectos tecnologicos (UCC), sistema de diseño IBM Carbon (29 slides, React). Fuente en `src/cierre-sap-s4hana` (compilar y copiar `dist/index.html`) |
 | `gateway-tecnica` | Gateway — Arquitectura Tecnica, HUB Digital IHP para el area de TI (microservicios tras el API Gateway + capitulo tecnico), identidad Hutchison Ports (13 slides, React) |
