@@ -19,5 +19,6 @@ nombre, ni nada que identifique. La vista `voz_respuestas_largo` deja cada react
 sección 6 del instrumento (riesgo 0–4 en A y B, clima 1–5 en C, eNPS en C43). Al reportar, ningún grupo con
 menos de 8 respuestas.
 
-Mientras `SUPABASE.ACTIVO` sea `false` en `src/config.ts`, la encuesta está en modo prueba: al enviar descarga
+El esquema ya está aplicado en el proyecto (migración `voz_hp_encuesta`, 2026-12-08) y el envío está activo
+(`SUPABASE.ACTIVO = true` en `src/config.ts`). Con `false`, la encuesta pasa a modo prueba: al enviar descarga
 la fila en un `.json` en vez de mandarla.

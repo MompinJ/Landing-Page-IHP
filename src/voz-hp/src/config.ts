@@ -6,7 +6,7 @@
 // Se pone en true cuando voz-hp.sql ya corrió en Supabase.
 export const CONFIG = {
   SUPABASE: {
-    ACTIVO: false,
+    ACTIVO: true,
     URL: 'https://ifkkmlzjtdjkqmekticb.supabase.co',
     CLAVE: 'sb_publishable_5VnRKtG9NF1BUWWUS85ekA_tzlmDm4H',
     TABLA: 'voz_respuestas',
