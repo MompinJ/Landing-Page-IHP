@@ -197,12 +197,26 @@ export default function App() {
     if (sig && bajar) requestAnimationFrame(() => document.getElementById('f-' + sig.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
   }
   useEffect(() => {
-    if (!gAct || !activa || dialogo) return
+    if (dialogo) return
     const k = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const t = e.target as HTMLElement
       if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && (t as HTMLInputElement).type === 'text'))) return
+      // Enter: pasa a la siguiente pantalla (en bloques avisa si faltan preguntas). No si el foco está en un botón o enlace.
+      if (e.key === 'Enter') {
+        if (t && (t.tagName === 'BUTTON' || t.tagName === 'A')) return
+        if (gAct || pr === 'intro') { e.preventDefault(); siguiente() }
+        return
+      }
+      if (!gAct || !activa) return
       const items = gAct.items, i = items.findIndex(q => q.id === activa)
+      // ← →: cambia la respuesta de la pregunta actual sin pasar a la siguiente
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const ops = opsDe(activa), k0 = ops.indexOf(resp[activa] ?? '')
+        const j = k0 < 0 ? (e.key === 'ArrowRight' ? 0 : ops.length - 1) : Math.max(0, Math.min(ops.length - 1, k0 + (e.key === 'ArrowRight' ? 1 : -1)))
+        e.preventDefault(); responde(activa, ops[j])
+        return
+      }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         const j = Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))
         e.preventDefault(); setFila(items[j].id)
@@ -403,7 +417,7 @@ export default function App() {
           <div className="tramos" aria-label={'Bloque ' + (i + 1) + ' de ' + gs.length}>
             {gs.map((x, k) => <span key={x.nombre} className={k < i ? 'hecho' : k === i ? 'actual' : ''} title={x.nombre} />)}
           </div>
-          <p className="intro">{MOD[m].intro} <span className="teclas">También puedes contestar con las teclas 1 a 6{m === 'C' ? ' (en C43, del 0 al 9)' : ''}; con ↑ y ↓ cambias de pregunta.</span></p>
+          <p className="intro">{MOD[m].intro} <span className="teclas">Con el teclado: 1 a 6 para contestar{m === 'C' ? ' (en C43, del 0 al 9)' : ''}, ← → para cambiar la respuesta, ↑ ↓ para cambiar de pregunta y Enter para continuar.</span></p>
           <section className="bloque">
             <div className="bloque-cab">
               <h2>{g.nombre}</h2>
