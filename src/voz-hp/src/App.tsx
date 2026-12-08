@@ -264,7 +264,7 @@ export default function App() {
   }
 
   // ---------- piezas comunes ----------
-  const cabecera = (etiqueta: string) => (
+  const cabecera = (etiqueta: string, acciones?: ReactNode) => (
     <header className="cab">
       <div className="cab-barra">
         <img src={logoColor} alt="Hutchison Ports" /><span className="sep" />
@@ -273,15 +273,15 @@ export default function App() {
       <div className="cab-linea" />
       <div className="avance">
         <span className="et">{etiqueta}</span>
+        {acciones}
       </div>
     </header>
   )
   const nav = (sig?: string, extra?: ReactNode) => (
     <nav className="nav">
-      <button className="btn btn-sec" type="button" onClick={() => ir(seq[Math.max(0, idx - 1)])}>Atrás</button>
-      <span className="guardado">Tus respuestas se guardan automáticamente en este dispositivo.</span>
       {extra}
-      <button className="btn btn-prim der" type="button" onClick={siguiente}>{sig || 'Siguiente'}</button>
+      <button className="btn btn-sec" type="button" onClick={() => ir(seq[Math.max(0, idx - 1)])}>Atrás</button>
+      <button className="btn btn-prim" type="button" onClick={siguiente}>{sig || 'Siguiente'}</button>
     </nav>
   )
 
@@ -333,7 +333,7 @@ export default function App() {
     const areas = CFG.AREAS.length ? CFG.AREAS : ['Lista de áreas pendiente']
     return (
       <>
-        {cabecera("Antes de empezar")}
+        {cabecera("Antes de empezar", nav("Empezar"))}
         <main className="pagina">
           <h1>Antes de empezar</h1>
           <p className="intro">Todos los datos son opcionales y se agrupan en rangos amplios para que nadie sea identificable. Solo sirven para comparar grupos.</p>
@@ -350,7 +350,6 @@ export default function App() {
           </div>
           <p className="aviso">Si respondes «Sí» en personal a cargo o en atención a clientes, aparecerán algunas preguntas adicionales sobre esas tareas.</p>
         </main>
-        {nav("Empezar")}
       </>
     )
   }
@@ -461,7 +460,7 @@ export default function App() {
     }
     return (
       <>
-        {cabecera('Módulo ' + m + '  ·  ' + MOD[m].nombre + '  ·  Bloque ' + (i + 1) + ' de ' + gs.length)}
+        {cabecera('Módulo ' + m + '  ·  ' + MOD[m].nombre + '  ·  Bloque ' + (i + 1) + ' de ' + gs.length, nav(ultimo ? 'Terminar módulo ' + m : 'Siguiente bloque'))}
         <main className="pagina">
           <div className="bloque-top">
             <div>
@@ -474,7 +473,6 @@ export default function App() {
           </div>
           {cuerpo}
         </main>
-        {nav(ultimo ? 'Terminar módulo ' + m : 'Siguiente bloque')}
       </>
     )
   }
@@ -483,7 +481,7 @@ export default function App() {
     const qs = abiertasQ()
     return (
       <>
-        {cabecera("Para cerrar  ·  Preguntas abiertas")}
+        {cabecera("Para cerrar  ·  Preguntas abiertas", nav("Enviar respuestas", msg ? <span className="mensaje">{msg}</span> : null))}
         <main className="pagina">
           <h1>En tus palabras</h1>
           <p className="intro">Son opcionales y no se califican. Por favor, no escribas nombres de personas.</p>
@@ -501,7 +499,6 @@ export default function App() {
             })}
           </div>
         </main>
-        {nav("Enviar respuestas", msg ? <span className="mensaje">{msg}</span> : null)}
       </>
     )
   }
