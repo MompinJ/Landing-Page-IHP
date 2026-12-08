@@ -359,3 +359,51 @@ create or replace view public.voz_respuestas_largo
   join public.voz_reactivos c on c.id = e.key;
 
 revoke all on public.voz_respuestas_largo from anon, authenticated;
+
+
+-- =====================================================================
+-- ADMINISTRACIÓN (migración voz_hp_admin, 2026-12-08)
+--
+-- La página tiene un modo «Administración» (#admin) que entra con una cuenta
+-- de Supabase Auth (correo y contraseña). Que alguien tenga cuenta NO basta:
+-- solo lee respuestas una cuenta CONFIRMADA cuyo correo esté en
+-- `private.voz_admins`. La lista vive en `private`, que PostgREST no publica,
+-- así que solo se edita desde el panel o por SQL:
+--
+--   insert into private.voz_admins (email) values ('persona@hutchisonports.com.mx');
+--
+-- y la cuenta se crea en Authentication → Users → Add user (Auto Confirm).
+-- =====================================================================
+create table if not exists private.voz_admins (
+  email text primary key check (email = lower(email))
+);
+
+create or replace function private.es_admin_voz() returns boolean
+  language sql stable security definer set search_path = '' as $$
+    select exists (
+      select 1
+      from auth.users u
+      join private.voz_admins a on a.email = lower(u.email)
+      where u.id = auth.uid() and u.email_confirmed_at is not null
+    );
+$$;
+revoke all on function private.es_admin_voz() from public, anon;
+grant execute on function private.es_admin_voz() to authenticated;
+
+-- Para que la página distinga «no eres admin» de «aún no hay respuestas».
+create or replace function public.voz_soy_admin() returns boolean
+  language sql stable security invoker set search_path = '' as $$
+    select private.es_admin_voz();
+$$;
+revoke all on function public.voz_soy_admin() from public, anon;
+grant execute on function public.voz_soy_admin() to authenticated;
+
+grant select on public.voz_respuestas, public.voz_reactivos, public.voz_respuestas_largo to authenticated;
+
+drop policy if exists vr_admin_leer on public.voz_respuestas;
+create policy vr_admin_leer on public.voz_respuestas
+  for select to authenticated using ((select private.es_admin_voz()));
+
+drop policy if exists vq_admin_leer on public.voz_reactivos;
+create policy vq_admin_leer on public.voz_reactivos
+  for select to authenticated using ((select private.es_admin_voz()));

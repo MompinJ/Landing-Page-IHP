@@ -260,6 +260,7 @@ export default function App() {
             <div className="acciones-bien">
               <button className="btn btn-prim" type="button" disabled={!estado.consentimiento} onClick={() => ir(hechas ? (estado.ultimo || 'datos') : 'datos')}>{hechas ? 'Continuar' : 'Comenzar'}</button>
               <a className="link" href="#aviso" onClick={e => { e.preventDefault(); setDialogo({ titulo: 'Aviso de privacidad', texto: CFG.AVISO_PRIVACIDAD, ok: 'Entendido' }) }}>Leer aviso de privacidad</a>
+              <a className="link" href="#">Volver al inicio</a>
             </div>
           </div>
           <p className="pie-bien">Hutchison Ports  ·  Recursos Humanos  ·  Comité VOZ HP</p>
