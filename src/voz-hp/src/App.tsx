@@ -148,6 +148,8 @@ export default function App() {
   const [estado, setEstado] = useState<Estado>(inicial)
   const [dialogo, setDialogo] = useState<Dialogo | null>(null)
   const [msg, setMsg] = useState('')
+  // pregunta que contestan las teclas (null = la primera sin responder del bloque)
+  const [fila, setFila] = useState<string | null>(null)
 
   const { datos, resp, abiertas, paso } = estado
   const seq = secuencia(datos)
@@ -173,7 +175,7 @@ export default function App() {
   const cambia = (f: (e: Estado) => Estado) => setEstado(e => f(e))
   const ir = (p: Paso) => {
     cambia(e => ({ ...e, paso: p, ultimo: p !== 'bienvenida' && p !== 'cierre' ? p : e.ultimo }))
-    setMsg(''); window.scrollTo(0, 0)
+    setMsg(''); setFila(null); window.scrollTo(0, 0)
   }
   const responde = (id: string, v: string) => { cambia(e => ({ ...e, resp: { ...e.resp, [id]: v } })) }
   const dato = (id: string, v: string) => cambia(e => ({ ...e, datos: { ...e.datos, [id]: v } }))
@@ -183,21 +185,36 @@ export default function App() {
   const enBloque = (pm === 'A' || pm === 'B' || pm === 'C') && pr !== undefined && pr !== 'intro'
   const gAct = enBloque ? grupos(pm as 'A' | 'B' | 'C', datos)[Number(pr)] : undefined
   const opsDe = (id: string) => id === 'C43' ? Array.from({ length: 11 }, (_, n) => String(n)) : (id[0] === 'C' ? ACU : FREC).concat([NA])
-  const activa = gAct?.items.find(q => resp[q.id] === undefined)?.id
+  const activa = !gAct ? undefined
+    : (fila && gAct.items.some(q => q.id === fila) ? fila : (gAct.items.find(q => resp[q.id] === undefined) ?? gAct.items[0]).id)
+  /** Contesta y pasa las teclas a la pregunta siguiente del bloque. */
+  function contesta(id: string, v: string, bajar: boolean) {
+    responde(id, v)
+    if (!gAct) return
+    const items = gAct.items, i = items.findIndex(q => q.id === id)
+    const sig = items[i + 1]
+    setFila(sig ? sig.id : id)
+    if (sig && bajar) requestAnimationFrame(() => document.getElementById('f-' + sig.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+  }
   useEffect(() => {
     if (!gAct || !activa || dialogo) return
     const k = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey || !/^[0-9]$/.test(e.key)) return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
       const t = e.target as HTMLElement
       if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && (t as HTMLInputElement).type === 'text'))) return
+      const items = gAct.items, i = items.findIndex(q => q.id === activa)
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const j = Math.max(0, Math.min(items.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))
+        e.preventDefault(); setFila(items[j].id)
+        document.getElementById('f-' + items[j].id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        return
+      }
+      if (!/^[0-9]$/.test(e.key)) return
       const n = Number(e.key), ops = opsDe(activa)
       const v = activa === 'C43' ? String(n) : n >= 1 && n <= ops.length ? ops[n - 1] : null
       if (v === null) return
       e.preventDefault()
-      responde(activa, v)
-      const items = gAct.items, i = items.findIndex(q => q.id === activa)
-      const sig = items.slice(i + 1).find(q => resp[q.id] === undefined)
-      if (sig) requestAnimationFrame(() => document.getElementById('f-' + sig.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+      contesta(activa, v, true)
     }
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
   })
@@ -375,7 +392,7 @@ export default function App() {
     const ultimo = i === gs.length - 1
     const opcion = (q: Reactivo, o: string, k: number) => (
       <label className={'op' + (o === NA ? ' na' : '')} key={o}>
-        <input className="oculto" type="radio" name={q.id} value={o} checked={resp[q.id] === o} onChange={() => responde(q.id, o)} />
+        <input className="oculto" type="radio" name={q.id} value={o} checked={resp[q.id] === o} onChange={() => contesta(q.id, o, false)} />
         <span>{q.id !== 'C43' && <kbd aria-hidden="true">{k + 1}</kbd>}<b>{o}</b></span>
       </label>
     )
@@ -386,7 +403,7 @@ export default function App() {
           <div className="tramos" aria-label={'Bloque ' + (i + 1) + ' de ' + gs.length}>
             {gs.map((x, k) => <span key={x.nombre} className={k < i ? 'hecho' : k === i ? 'actual' : ''} title={x.nombre} />)}
           </div>
-          <p className="intro">{MOD[m].intro} <span className="teclas">También puedes contestar con las teclas {m === 'C' ? '1 a 6 (en C43, del 0 al 9)' : '1 a 6'}.</span></p>
+          <p className="intro">{MOD[m].intro} <span className="teclas">También puedes contestar con las teclas 1 a 6{m === 'C' ? ' (en C43, del 0 al 9)' : ''}; con ↑ y ↓ cambias de pregunta.</span></p>
           <section className="bloque">
             <div className="bloque-cab">
               <h2>{g.nombre}</h2>

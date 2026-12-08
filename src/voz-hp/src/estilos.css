@@ -108,15 +108,18 @@ button { cursor: pointer; background: none; }
 .op span { position: relative; }
 .op b { font-size: 12.5px; font-weight: 600; line-height: 1.2; }
 /* número de tecla: solo en la pregunta que contestan las teclas (la primera sin responder) */
-.op kbd { display: none; position: absolute; top: 5px; left: 7px; font-family: 'Verlag', sans-serif; font-weight: 900; font-size: 11px; color: var(--pizarra); }
-.fila.activa .op kbd { display: block; }
+.op kbd { position: absolute; top: 5px; left: 7px; font-family: 'Verlag', sans-serif; font-weight: 900; font-size: 11px; color: #8A9BB4; }
+.op input:checked + span kbd { color: var(--horizon); }
+/* la pregunta que contestan las teclas: su número en sky, sin bordes */
+.fila.activa .id { color: var(--sea); }
+.fila.activa .op kbd { color: var(--sky); }
 .fila.activa .op input:checked + span kbd { color: var(--horizon); }
 .intro .teclas { color: var(--pizarra); }
 .op:hover span { background: #D8DEE7; }
 .op.na b { color: var(--pizarra); }
 .op input:checked + span { background: var(--sea); }
 .op input:checked + span b { color: var(--blanco); }
-.op input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }
+.op input:focus-visible + span { outline: 1px solid var(--sky); outline-offset: 1px; }
 /* recomendación 0–10 */
 .escala10 { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; }
 .escala10 .op b { font-family: 'Verlag', sans-serif; font-weight: 900; font-size: 16px; }
@@ -226,4 +229,4 @@ button { cursor: pointer; background: none; }
 .dialogo h2 { font-size: 24px; margin-bottom: 12px; }
 .dialogo p { font-size: 15px; color: var(--texto); }
 .dialogo .acciones { display: flex; gap: 12px; justify-content: flex-end; margin-top: 28px; flex-wrap: wrap; }
-@media (hover: none) { .fila.activa .op kbd, .intro .teclas { display: none; } }
+@media (hover: none) { .op kbd, .intro .teclas { display: none; } .fila.activa .id { color: var(--sky); } }
