@@ -170,14 +170,10 @@ button { cursor: pointer; background: none; }
 .mensaje { color: var(--sea); background: var(--sky20); padding: 10px 14px; font-size: 13px; }
 
 /* ---------- pausa entre módulos: foto de fondo bajo velo navy, todo en blanco ---------- */
-.pausa { position: relative; isolation: isolate; color: var(--blanco); min-height: calc(100vh / var(--z, 1)); display: flex; flex-direction: column;
+.pausa { position: relative; isolation: isolate; color: var(--blanco); min-height: calc(100vh / var(--z, 1) - var(--cab-h, 120px)); display: flex; flex-direction: column;
   background-color: var(--sea); background-size: cover; background-position: center; }
 .pausa::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(10, 16, 24, .5); } /* velo neutro parejo, sin degradado azul: solo para que el texto blanco se lea */
-.pausa-marca { display: flex; align-items: center; gap: 16px; height: 96px; padding: 0 var(--m); }
-.pausa-marca img { height: 26px; filter: brightness(0) invert(1); }
-.pausa-marca .sep { width: 1px; height: 28px; background: rgba(255, 255, 255, .5); }
-.pausa-marca .nom { font-family: 'Verlag', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: .06em; }
-.pausa-dentro { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px var(--m) 72px; display: grid;
+.pausa-dentro { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 64px var(--m) 72px; display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: center; }
 .pausa h1 { color: var(--blanco); font-size: clamp(56px, 7vw, 104px); }
 .pausa h2 { color: var(--blanco); font-size: clamp(24px, 2.6vw, 34px); margin-top: 6px; }
@@ -198,7 +194,6 @@ button { cursor: pointer; background: none; }
 .indice .num { font-family: 'Verlag', sans-serif; font-weight: 900; color: var(--blanco); font-size: 14px; }
 @media (max-width: 900px) {
   .pausa::before { background: rgba(10, 16, 24, .6); }
-  .pausa-marca { height: 72px; }
   .pausa-dentro { grid-template-columns: 1fr; gap: 40px; padding-top: 16px; }
   .pausa-acciones { flex-direction: column; }
   .pausa-acciones .btn { width: 100%; }

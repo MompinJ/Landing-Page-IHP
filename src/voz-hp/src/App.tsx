@@ -355,15 +355,14 @@ export default function App() {
   }
 
   /** Pausa entre módulos: qué se terminó, qué sigue, cuánto toma y con qué escala se responde. */
-  /** Pausa antes de cada módulo: foto a pantalla completa, sin barras; los botones van con el texto. */
+  /** Pausa antes de cada módulo: cabecera arriba, foto debajo; sin barra inferior, los botones van con el texto. */
   function Pausa({ m }: { m: Mod }) {
     const gs = m === 'D' ? [] : grupos(m, datos)
     const escala = m === 'A' || m === 'B' ? FREC : m === 'C' ? ACU : null
     return (
+      <>
+      {cabecera(m === 'D' ? 'Para cerrar  ·  Preguntas abiertas' : 'Módulo ' + m + '  ·  ' + MOD[m].nombre)}
       <main className="pausa" style={{ backgroundImage: `url(${FOTO_PAUSA[m]})` }}>
-        <div className="pausa-marca">
-          <img src={logoColor} alt="Hutchison Ports" /><span className="sep" /><span className="nom">VOZ HP</span>
-        </div>
         <div className="pausa-dentro">
           <div>
             <h1>{m === 'D' ? 'Para cerrar' : 'Módulo ' + m}</h1>
@@ -384,6 +383,7 @@ export default function App() {
           </ol>
         </div>
       </main>
+      </>
     )
   }
 
