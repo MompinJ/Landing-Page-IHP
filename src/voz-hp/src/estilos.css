@@ -151,7 +151,7 @@ button { cursor: pointer; background: none; }
 /* ---------- pausa entre módulos: fondo blanco, sin foto; hairlines ---------- */
 .pausa { min-height: calc(100vh / var(--z, 1) - var(--cab-h, 120px)); display: flex; flex-direction: column; background: var(--blanco); }
 .pausa-dentro { flex: 1; width: 100%; max-width: 1440px; margin: 0 auto; padding: 64px var(--m) 72px; display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: center; }
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 72px; align-items: start; align-content: center; }
 .pausa h1 { font-size: clamp(56px, 7vw, 104px); }
 .pausa h2 { font-size: clamp(24px, 2.6vw, 34px); margin-top: 6px; }
 .pausa .lead { font-size: 18px; max-width: 620px; }
