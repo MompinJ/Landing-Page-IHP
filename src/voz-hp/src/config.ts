@@ -13,6 +13,10 @@ export const CONFIG = {
   },
   APOYO_TELEFONO: '[teléfono]', // pendiente de confirmar con RH
   APOYO_CORREO: '[correo]',     // pendiente de confirmar con RH
-  AREAS: [] as string[],        // pendiente: la lista la debe dar RH
+  AREAS: [
+    'Operaciones', 'Recursos Humanos', 'Legal', 'SIG', 'Ingeniería', 'Compras', 'Tesorería', 'Finanzas',
+    'Atención a Clientes', 'Ventas', 'Relaciones Públicas', 'Tecnologías de la Información', 'Mantenimiento',
+    'Nóminas', 'Marketing',
+  ] as string[],                 // lista dada por David (2026-12-09)
   AVISO_PRIVACIDAD: 'Aviso de privacidad: pendiente de publicar por Hutchison Ports conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.',
 }
