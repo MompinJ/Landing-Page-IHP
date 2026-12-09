@@ -1,5 +1,6 @@
 /* VOZ HP — encuesta en línea (React). Guarda el borrador en el dispositivo y envía en anónimo. */
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { ArrowLeft } from 'lucide-react'
 import { CONFIG as CFG } from './config'
 import Desplegable from './Desplegable'
 import REACTIVOS from './reactivos.json'
@@ -470,6 +471,11 @@ export default function App() {
             <h1>¡Gracias por tu voz!</h1>
             <div className="regla" />
             <p className="lead">Tus respuestas son anónimas. Compartiremos contigo los resultados.</p>
+            <div className="pausa-acciones">
+              <button type="button" className="btn btn-prim" onClick={() => { borrar(); setEstado({ ...NUEVO }); location.hash = '' }}>
+                <ArrowLeft size={18} strokeWidth={2.2} aria-hidden="true" />Volver al inicio
+              </button>
+            </div>
           </div>
           <p className="pie-bien">Hutchison Ports  ·  Recursos Humanos  ·  Comité VOZ HP</p>
         </section>

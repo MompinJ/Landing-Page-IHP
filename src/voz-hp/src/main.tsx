@@ -39,6 +39,8 @@ const BASE = 1440
 function escala(z = Math.min(2, Math.max(1, innerWidth / BASE))) {
   const r = document.documentElement
   r.style.setProperty('zoom', String(z)); r.style.setProperty('--z', String(z))
+  // los botones crecen poco: como máximo 1.15 veces su tamaño de 1440 px
+  r.style.setProperty('--zb', String(Math.min(z, 1.15) / z))
 }
 escala()
 addEventListener('resize', () => escala())
