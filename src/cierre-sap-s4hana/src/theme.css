@@ -150,3 +150,8 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .chapter .cnum { font: 300 220px/0.9 var(--sans); letter-spacing: -.03em; color: var(--blue-20); }
 .chapter .cname { font: 400 80px/1.05 var(--sans); letter-spacing: -.01em; margin-top: 26px; }
 .chapter .csub { font: 400 24px/1 var(--mono); color: var(--blue-20); margin-top: 26px; }
+
+/* ------------------------------------------------------------ exportar a PDF (?print) */
+@page { size: 1920px 1080px; margin: 0; }
+html.printing, html.printing body, html.printing #root { height: auto; overflow: visible; }
+.print-page { width: 1920px; height: 1080px; position: relative; overflow: hidden; break-after: page; }

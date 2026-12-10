@@ -40,6 +40,7 @@ const SLIDES = [
   { C: C.Preguntas, t: "Anexo: preguntas probables", sec: null, tr: "rise" },
 ];
 const N = SLIDES.length;
+const PRINT = new URLSearchParams(window.location.search).has("print");
 
 /* ------------------------------------------------------------ transiciones */
 const D1 = 1.0;
@@ -151,7 +152,25 @@ function Chapter({ sec, onDone }) {
 }
 
 /* ------------------------------------------------------------ app */
+// ?print: todas las diapositivas una tras otra, sin animaciones, para exportar a PDF
+function PrintAll() {
+  useLayoutEffect(() => { document.documentElement.classList.add("printing"); }, []);
+  return SLIDES.map((s, i) => (
+    <div className="print-page" key={i}>
+      <StaticCtx.Provider value={true}>
+        <MetaCtx.Provider value={metaFor(i)}>
+          <s.C />
+        </MetaCtx.Provider>
+      </StaticCtx.Provider>
+    </div>
+  ));
+}
+
 export default function App() {
+  return PRINT ? <PrintAll /> : <Deck />;
+}
+
+function Deck() {
   const [idx, setIdx] = useState(readHash);
   const [dir, setDir] = useState(1);
   const [chapter, setChapter] = useState(null); // { key, sec }
