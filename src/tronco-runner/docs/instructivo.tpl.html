@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Terminal Rally - Instructivo</title>
+<style>
+  @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; font-display: block; src: url(data:font/woff2;base64,{{F400}}) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 600; font-style: normal; font-display: block; src: url(data:font/woff2;base64,{{F600}}) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 700; font-style: normal; font-display: block; src: url(data:font/woff2;base64,{{F700}}) format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 900; font-style: normal; font-display: block; src: url(data:font/woff2;base64,{{F900}}) format('woff2'); }
+
+  /* Paleta oficial Hutchison Ports (manual 4.1, pag. 20) */
+  :root {
+    --sky: #009BDE;
+    --sea: #002E6D;
+    --horizon: #9ACAEB;
+    --aqua: #54BBAB;
+    --sunray: #FFC627;
+    --sunset: #EE7523;
+    --tint20: #E5F1FA;
+    --tint10: #F2F8FC;
+    --rule: #CFE0EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: letter; margin: 0; }
+  html, body { width: 8.5in; }
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    /* Regla del manual: el cuerpo de texto siempre en Pantone 294 (Sea Blue) */
+    color: var(--sea);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    position: relative;
+    width: 8.5in;
+    height: 11in;
+    overflow: hidden;
+    background: #fff;
+  }
+  .pad { padding: 0 0.62in 0.32in; }
+
+  /* ---------- Cabecera ---------- */
+  .head {
+    position: relative;
+    height: 2.05in;
+    background: var(--sea);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.45in 0.62in 0.42in;
+  }
+  .logo { height: 0.34in; width: auto; }
+  .kicker { font-size: 8pt; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--horizon); }
+  .title { font-size: 35pt; font-weight: 900; line-height: 0.95; letter-spacing: -0.015em; }
+  .title span { color: var(--sky); }
+
+  /* ---------- Tipografia comun ---------- */
+  h2 {
+    font-size: 12pt;
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin: 0.22in 0 0.11in;
+    padding-bottom: 0.05in;
+    border-bottom: 2px solid var(--rule);
+  }
+  p { font-size: 9.3pt; line-height: 1.4; font-weight: 400; }
+  .note { font-size: 8.4pt; line-height: 1.4; }
+
+  /* ---------- Datos de portada ---------- */
+  .facts { display: flex; gap: 0.16in; margin-top: 0.28in; }
+  .fact { flex: 1; background: var(--tint20); border-left: 5px solid var(--sky); padding: 0.14in 0.15in; }
+  .fact b { display: block; font-size: 19pt; font-weight: 900; line-height: 1; }
+  .fact i { display: block; font-style: normal; font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.03in; }
+
+  /* ---------- Tarjetas de accion ---------- */
+  .acts { display: flex; gap: 0.18in; }
+  .act { flex: 1; border: 1px solid var(--rule); border-top: 6px solid var(--sky); padding: 0.16in 0.17in 0.17in; }
+  .act h3 { font-size: 15pt; font-weight: 900; letter-spacing: 0.04em; margin: 0 0 0.08in; }
+  .act p { font-size: 9pt; line-height: 1.38; }
+  .act .keys { margin-top: 0.13in; display: flex; align-items: center; gap: 0.07in; flex-wrap: wrap; }
+
+  /* ---------- Glifos de mando ---------- */
+  .face { display: inline-flex; align-items: center; justify-content: center; width: 0.27in; height: 0.27in; border-radius: 50%; font-size: 9.5pt; font-weight: 900; line-height: 1; }
+  .face-a { background: #6AC72F; color: #0B1118; }
+  .face-b { background: #E5342B; color: #fff; }
+  .face-x { background: #2A7DE1; color: #fff; }
+  .pill { display: inline-flex; align-items: center; justify-content: center; height: 0.25in; padding: 0 0.1in; border-radius: 0.125in; background: var(--sea); color: #fff; font-size: 8pt; font-weight: 700; letter-spacing: 0.04em; }
+  .dpad { display: inline-block; width: 0.27in; height: 0.27in; }
+
+  /* ---------- Tablas ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
+  th {
+    text-align: left;
+    font-size: 7.2pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--sea);
+    padding: 0.07in 0.1in;
+  }
+  td { padding: 0.058in 0.09in; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.34; }
+  tr:nth-child(even) td { background: var(--tint10); }
+  td.k { font-weight: 700; }
+
+  /* ---------- Puntuacion ---------- */
+  .score { display: flex; gap: 0.16in; }
+  .sc { flex: 1; border: 1px solid var(--rule); padding: 0.12in 0.13in; display: flex; flex-direction: column; gap: 0.07in; }
+  .sc svg { width: 0.34in; height: 0.37in; flex: none; }
+  .sc b { display: block; font-size: 15pt; font-weight: 900; line-height: 1; }
+  .sc i { font-style: normal; font-size: 8.2pt; font-weight: 600; line-height: 1.32; display: block; margin-top: 0.03in; }
+  .val-good b { color: #1E9E52; }
+  .val-bad b { color: #C62828; }
+
+  /* ---------- Bloque del QR ---------- */
+  .qr-row { display: flex; gap: 0.2in; align-items: center; background: var(--tint20); border-left: 5px solid var(--sky); padding: 0.16in 0.2in; }
+  .qr-card { background: #fff; border: 1px solid var(--rule); padding: 0.07in; flex: none; }
+  .qr-card img { display: block; width: 1.85in; height: 1.85in; }
+  .qr-txt { display: flex; flex-direction: column; justify-content: center; gap: 0.09in; }
+  .qr-txt p { font-size: 9.4pt; line-height: 1.45; }
+  .qr-warn { border-left: 4px solid var(--sunset); padding-left: 0.13in; }
+
+  /* ---------- Pie ---------- */
+  .foot {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 0.42in;
+    background: var(--sea);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.62in;
+    font-size: 7pt;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .foot span { color: var(--horizon); }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <header class="head">
+    <img class="logo" src="data:image/png;base64,{{LOGO_INSTITUTO}}" alt="Instituto Hutchison Ports" />
+    <div>
+      <p class="kicker">Congreso de Calidad &middot; Instructivo de la dinamica</p>
+      <h1 class="title">TERMINAL <span>RALLY</span></h1>
+    </div>
+  </header>
+
+  <div class="pad">
+    <div class="facts">
+      <span class="fact"><b>2:00</b><i>Minutos por partida</i></span>
+      <span class="fact"><b>5</b><i>Terminales</i></span>
+      <span class="fact"><b>2 340</b><i>Metros de recorrido</i></span>
+      <span class="fact"><b>1 920</b><i>Puntos posibles</i></span>
+    </div>
+
+    <h2>Lo unico que hay que saber</h2>
+    <div class="acts">
+      <div class="act">
+        <h3>ESQUIVA</h3>
+        <p>Cambia de carril cuando la pieza cierra el paso y no se puede saltar ni rodar.</p>
+        <span class="keys">
+          {{DPAD_LR}}
+          <span class="pill">LB</span><span class="pill">RB</span>
+        </span>
+      </div>
+      <div class="act">
+        <h3>SALTA</h3>
+        <p>Sobre la pieza baja aparece el boton <b>A</b>. Salta antes de llegar o te la llevas puesta.</p>
+        <span class="keys">
+          <span class="face face-a">A</span>
+          {{DPAD_U}}
+        </span>
+      </div>
+      <div class="act">
+        <h3>RUEDA</h3>
+        <p>Sobre la pieza colgada aparece el boton <b>B</b>. Agachate y pasa por debajo rodando.</p>
+        <span class="keys">
+          <span class="face face-b">B</span>
+          <span class="face face-x">X</span>
+          {{DPAD_D}}
+        </span>
+      </div>
+    </div>
+
+    <h2>Como se puntua</h2>
+    <div class="score">
+      <div class="sc val-good">
+        {{CHIP_GOOD}}
+        <span><b>+10</b><i>Ficha verde con paloma: una palabra del Tronco Comun.</i></span>
+      </div>
+      <div class="sc val-bad">
+        {{CHIP_BAD}}
+        <span><b>-10</b><i>Ficha roja con tache: un riesgo. Ni la toques.</i></span>
+      </div>
+      <div class="sc val-bad">
+        {{ICON_HIT}}
+        <span><b>-15</b><i>Chocar con un obstaculo o caer al mar.</i></span>
+      </div>
+      <div class="sc val-good">
+        {{ICON_BONUS}}
+        <span><b>+40</b><i>Bono por completar una cadena de andamios.</i></span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:0.11in">
+      Chocar nunca termina la partida: el corredor se tambalea y sigue. Al final se registra nombre y unidad de
+      negocio para la tabla del congreso.
+    </p>
+
+    <h2>Juega desde tu celular</h2>
+    <div class="qr-row">
+      <div class="qr-card">
+        <img src="data:image/png;base64,{{QR}}" alt="Codigo QR de Terminal Rally" />
+      </div>
+      <div class="qr-txt">
+        <p>
+          Escanea el codigo y corre en tu telefono: es la version movil de la dinamica, con los mismos carriles y el
+          mismo recorrido. Sirve para practicar antes de tu turno.
+        </p>
+        <p class="qr-warn">
+          Para ganar y entrar en <b>La Garra</b> hay que jugar en la pantalla del stand: solo cuentan los puntajes que
+          se registran ahi.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span>Hutchison Ports &middot; Instituto Hutchison Ports</span>
+    <span>Terminal Rally &middot; Instructivo de la dinamica</span>
+  </div>
+</section>
+
+</body>
+</html>
