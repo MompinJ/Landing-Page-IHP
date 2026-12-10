@@ -89,6 +89,8 @@ body { font-family: var(--f-body); color: var(--black); -webkit-font-smoothing: 
 .bullets { list-style: none; display: flex; flex-direction: column; gap: 26px; }
 .bullets li { display: flex; gap: 22px; font: 400 30px/1.4 var(--f-body); color: var(--black); }
 .bullets li::before { content: ""; flex: none; width: 24px; height: 24px; margin-top: 9px; background: var(--primary); border: 3px solid var(--black); }
+.bullets-dark li { color: #fff; }
+.bullets-dark li b { color: var(--mint) !important; }
 .bullets li b { color: var(--primary-dark); font-weight: 700; font-family: var(--f-body); }
 
 .big-num { font: 700 120px/1 var(--f-head); letter-spacing: -.03em; color: var(--primary-dark); }

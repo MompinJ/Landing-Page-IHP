@@ -1,5 +1,5 @@
-import { useContext, useState } from "react";
-import { motion } from "framer-motion";
+import { useContext, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   FileText, SquareCheckBig, ChartColumn, Droplet, CalendarDays, UserRound, KeyRound, Lock, BookOpen, ArrowLeftRight, Bell, Container,
   Smartphone, Navigation, Palette, WifiOff, FlaskConical, Boxes, ShieldCheck, ShieldAlert, Braces, FileDown, GitBranch, UserCheck, Tag, ScrollText, RotateCcw,
@@ -476,20 +476,6 @@ export function Despliegue() {
 }
 
 /* ============================================================ 18. Versiones */
-export function Versiones() {
-  return (
-    <Slide kicker="Estructura técnica · Versiones" title="Cómo gestionamos los cambios y las versiones" hero="VERSIONES">
-      <Grid cols={3} top={56} gap={30}>
-        <IconCard icon={BookOpen} title="Git y GitHub">Un repositorio único (monorepo) con la app, el servidor, la web y la documentación.</IconCard>
-        <IconCard icon={GitBranch} title="Una rama por cambio">Cada solicitud de cambio se trabaja en su propia rama sin tocar lo estable.</IconCard>
-        <IconCard icon={UserCheck} title="Revisión entre pares">Otro integrante revisa la solicitud de fusión antes de aplicarla.</IconCard>
-        <IconCard icon={Tag} title="Versiones numeradas">Formato MAYOR.MENOR.PARCHE: 1.0.0 es la entrega y 1.1.0 la primera mejora planeada.</IconCard>
-        <IconCard icon={ScrollText} title="CHANGELOG">Cada versión lista lo agregado, modificado, corregido y actualizado.</IconCard>
-        <IconCard icon={RotateCcw} title="Reversión definida">Si algo falla se vuelve a la versión anterior sin tocar los datos.</IconCard>
-      </Grid>
-    </Slide>
-  );
-}
 
 /* ============================================================ 19. Calidad */
 export function Calidad() {
@@ -514,79 +500,282 @@ export function Calidad() {
 }
 
 /* ============================================================ 20. Piloto y modelo */
-export function Piloto() {
+
+/* ============================================================ El sistema: web + app */
+// Video de ambiente en bucle (tomas de Krea; la interfaz nunca es generada: las pantallas son capturas reales)
+function LoopVideo({ src, style }) {
+  const isStatic = useContext(StaticCtx);
   return (
-    <Slide kicker="19 · Piloto y modelo" title="Un piloto claro para validar y después crecer" hero="PILOTO">
-      <Grid cols={3} top={56} gap={30}>
-        <Stat label="pacientes en el piloto con 1 nutrióloga"><Counter from={5} to={10} prefix="5–" delay={0.4} /></Stat>
-        <Stat label="meta de satisfacción de nutrióloga y pacientes"><Counter to={4} suffix=" / 5" delay={0.55} /></Stat>
-        <Stat label="meta de disponibilidad mensual del servicio"><Counter to={99} suffix=" %" delay={0.7} /></Stat>
-      </Grid>
-      <Item className="kicker" variants={v.left} style={{ marginTop: 60 }}>
-        Modelo de negocio · Propuesta por validar
-      </Item>
-      <Grid cols={3} top={26} gap={30}>
-        {[
-          ["Piloto sin costo", "Validamos el valor con pacientes reales."],
-          ["Plan por nutrióloga", "Mensualidad según pacientes activos."],
-          ["Plan para clínicas", "Varios profesionales en un espacio."],
-        ].map(([t, d]) => (
-          <Card key={t} pad={false} style={{ padding: "26px 28px" }}>
-            <h3 style={{ fontSize: 29 }}>{t}</h3>
-            <p style={{ marginTop: 8, fontSize: 21 }}>{d}</p>
-          </Card>
-        ))}
-      </Grid>
+    <video
+      src={src}
+      autoPlay={!isStatic}
+      muted
+      loop
+      playsInline
+      preload="auto"
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", ...style }}
+    />
+  );
+}
+
+// Cambia de indice cada `ms` (en modo estatico se queda en el primero)
+function useCycle(n, ms) {
+  const isStatic = useContext(StaticCtx);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (isStatic) return;
+    const t = setInterval(() => setI((k) => (k + 1) % n), ms);
+    return () => clearInterval(t);
+  }, [n, ms, isStatic]);
+  return [i, setI];
+}
+
+function SideVideo({ src, tag, text }) {
+  return (
+    <Item
+      variants={v.stamp}
+      style={{ position: "relative", flex: 1, height: "100%", border: "4px solid #000", overflow: "hidden", background: "#000" }}
+    >
+      <LoopVideo src={src} />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(6,30,18,.92) 100%)" }} />
+      <div style={{ position: "absolute", left: 34, right: 34, bottom: 30, color: "#fff" }}>
+        <div className="chip green" style={{ border: "3px solid #000" }}>{tag}</div>
+        <p style={{ font: "500 28px/1.35 var(--f-body)", marginTop: 16 }}>{text}</p>
+      </div>
+    </Item>
+  );
+}
+
+export function Sistema() {
+  return (
+    <Slide kicker="El sistema completo" title="Check-Eat es una web y una app, conectadas" titleWidth={1560} hero="SISTEMA">
+      <Group delay={0.4} stagger={0.2} style={{ position: "absolute", left: 108, right: 108, top: 318, height: 590, display: "flex", alignItems: "center" }}>
+        <SideVideo src="web/w1.mp4" tag="Web · Nutrióloga" text="Arma el plan, agenda las citas y registra las mediciones en consulta." />
+        <Item variants={v.fade} style={{ width: 190, flex: "none", display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+          <Flow width={130} both delay={0.9} />
+          <div style={{ font: "700 15px/1.3 var(--f-mono)", letterSpacing: ".12em", textTransform: "uppercase", color: "var(--primary-dark)", textAlign: "center" }}>
+            Un solo
+            <br />
+            servidor
+          </div>
+        </Item>
+        <SideVideo src="web/w4.mp4" tag="App · Paciente" text="Sigue su plan, registra lo que come y ve su avance todos los días." />
+      </Group>
     </Slide>
   );
 }
 
-/* ============================================================ 21. Siguientes pasos */
-function RisingChecks() {
-  const isStatic = useContext(StaticCtx);
-  if (isStatic) return null;
-  const items = [
-    [1180, 0, 64], [1420, 2.2, 44], [1640, 1.1, 80], [1780, 3.4, 52], [1300, 4.6, 36], [1540, 5.8, 60], [1060, 6.6, 40],
-  ];
-  return items.map(([x, d, s], i) => (
-    <motion.div
-      key={i}
-      style={{ position: "absolute", left: x, top: 1080, width: s, height: s, background: i % 2 ? "var(--primary)" : "var(--primary-light)", border: "3px solid #000", display: "grid", placeItems: "center" }}
-      initial={{ y: 0, rotate: 0, opacity: 0 }}
-      animate={{ y: -1260, rotate: i % 2 ? 40 : -30, opacity: [0, 1, 1, 0] }}
-      transition={{ duration: 9, delay: d, repeat: Infinity, ease: "linear" }}
-    >
-      <svg width={s * 0.55} height={s * 0.55} viewBox="0 0 18 18">
-        <path d="M3 9.5l4 4L15 5" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="square" />
-      </svg>
-    </motion.div>
-  ));
+const WEB_SHOTS = ["dashboard", "pacientes", "paciente", "dieta", "citas", "reporte"];
+
+function Laptop({ src, style }) {
+  return (
+    <div style={{ position: "absolute", ...style }}>
+      <div style={{ background: "#0b0b0b", border: "4px solid #000", padding: 16, boxShadow: "16px 16px 0 #000" }}>
+        <div style={{ position: "relative", aspectRatio: "16 / 10", overflow: "hidden", background: "var(--bg)" }}>
+          <AnimatePresence initial={false}>
+            <motion.img
+              key={src}
+              src={src}
+              initial={{ opacity: 0, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease }}
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+            />
+          </AnimatePresence>
+        </div>
+      </div>
+      <div style={{ height: 26, margin: "0 -60px", background: "#1c1c1c", border: "4px solid #000", borderTop: "none" }} />
+    </div>
+  );
 }
 
-export function Siguientes() {
+export function WebNutriologa() {
+  const [i] = useCycle(WEB_SHOTS.length, 2600);
   return (
-    <Slide dark kicker="20 · Siguientes pasos" title="Súmate al piloto de Check-Eat Móvil" titleWidth={1300} hero="CHECK-EAT">
-      <RisingChecks />
-      <Grid cols={3} top={56} gap={30} style={{ maxWidth: 1704 }}>
-        {[
-          ["Noviembre", "Conexión segura y respaldos automáticos"],
-          ["Piloto", "Pacientes reales con su nutrióloga"],
-          ["iPhone y tiendas", "Pruebas en iOS y publicación en Google Play y App Store"],
-        ].map(([k, t]) => (
-          <Card key={k} style={{ color: "#000", minHeight: 180 }}>
-            <div className="kicker" style={{ fontSize: 17, color: "var(--primary)" }}>{k}</div>
-            <p style={{ font: "500 28px/1.35 var(--f-body)", marginTop: 16 }}>{t}</p>
-          </Card>
-        ))}
-      </Grid>
-      <Item className="lead" variants={v.up} style={{ marginTop: 56, maxWidth: 1260, fontSize: 34 }}>
-        Visión: que cada paciente lleve su plan nutricional en el bolsillo y cada nutrióloga vea su avance en tiempo real.
+    <Slide dark hero="WEB">
+      <LoopVideo src="web/w2.mp4" />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(8,40,24,.96) 0%, rgba(8,40,24,.9) 42%, rgba(8,40,24,.55) 100%)" }} />
+      <div style={{ position: "absolute", left: 108, top: 0, bottom: 60, width: 700, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <Item className="kicker" variants={v.left} style={{ color: "var(--mint)" }}>
+          La web de la nutrióloga
+        </Item>
+        <h1 className="title" style={{ color: "#fff" }}>
+          <SplitText text="Todo empieza en su consultorio" />
+        </h1>
+        <Group as="ul" className="bullets bullets-dark" stagger={0.12} delay={0.3} style={{ marginTop: 40 }}>
+          {[
+            <><b>Expediente</b> y primera cita de cada paciente.</>,
+            <><b>Dieta semanal:</b> calorías, macros y equivalentes.</>,
+            <><b>Agenda</b> de citas y consultorios.</>,
+            <><b>Análisis clínico</b> y reporte en PDF.</>,
+          ].map((it, k) => (
+            <Item as="li" key={k} variants={v.left}>
+              <span>{it}</span>
+            </Item>
+          ))}
+        </Group>
+        <Group delay={0.9} style={{ marginTop: 40 }}>
+          <Item className="chip" variants={v.pop}>
+            Capturas reales del sistema
+          </Item>
+        </Group>
+      </div>
+      <Item variants={v.right}>
+        <Laptop src={`web/${WEB_SHOTS[i]}.jpg`} style={{ left: 880, top: 230, width: 930 }} />
       </Item>
-      <Group delay={0.9}>
-        <Card pad={false} style={{ display: "inline-flex", marginTop: 56, padding: "28px 44px", font: "700 24px/1 var(--f-mono)", letterSpacing: ".14em", textTransform: "uppercase", color: "var(--primary-dark)" }}>
-          Hablemos · Jorge Mompin y equipo Check-Eat
-        </Card>
-      </Group>
     </Slide>
+  );
+}
+
+const PAIRS = [
+  { k: "Dieta", web: "dieta", app: "app_dieta", from: "Arma la dieta semanal", to: "Mi dieta" },
+  { k: "Citas", web: "citas", app: "app_cal", from: "Agenda la cita", to: "Calendario y próxima cita" },
+  { k: "Avance", web: "reporte", app: "app_avance", from: "Registra las mediciones", to: "Mi avance" },
+];
+
+export function WebApp() {
+  const [i, setI] = useCycle(PAIRS.length, 4200);
+  const p = PAIRS[i];
+  const fade = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0 }, transition: { duration: 0.5, ease } };
+  return (
+    <Slide dark footer={false} hero="CONEXIÓN">
+      <LoopVideo src="web/w3.mp4" />
+      <div style={{ position: "absolute", inset: 0, background: "rgba(8,40,24,.86)" }} />
+      <div style={{ position: "absolute", left: 108, right: 108, top: 92 }}>
+        <Item className="kicker" variants={v.left} style={{ color: "var(--mint)" }}>
+          De la web a la app
+        </Item>
+        <h1 className="title" style={{ color: "#fff", maxWidth: 1500 }}>
+          <SplitText text="Lo que ella guarda en la web, le llega al paciente" />
+        </h1>
+        <Group delay={0.5} className="interactive" style={{ display: "flex", gap: 18, marginTop: 34 }}>
+          {PAIRS.map((q, k) => (
+            <Item key={q.k} variants={v.pop}>
+              <button className={`chip ${k === i ? "green" : ""}`} onClick={() => setI(k)} style={{ border: "3px solid #000" }}>
+                {q.k}
+              </button>
+            </Item>
+          ))}
+        </Group>
+      </div>
+      <Item variants={v.up} style={{ position: "absolute", left: 108, right: 108, top: 400, height: 600, display: "flex", alignItems: "center", gap: 0 }}>
+        <div style={{ width: 1000, flex: "none" }}>
+          <div className="kicker" style={{ color: "var(--mint)", marginBottom: 14 }}>
+            Web · {p.from}
+          </div>
+          <div style={{ position: "relative", height: 520, border: "4px solid #000", boxShadow: "12px 12px 0 #000", overflow: "hidden", background: "var(--bg)" }}>
+            <AnimatePresence initial={false}>
+              <motion.img key={p.web} src={`web/${p.web}.jpg`} {...fade} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "left top" }} />
+            </AnimatePresence>
+          </div>
+        </div>
+        <div style={{ flex: 1, display: "flex", justifyContent: "center", paddingTop: 40 }}>
+          <Flow width={150} delay={0.9} color="var(--mint)" />
+        </div>
+        <div style={{ width: 400, flex: "none" }}>
+          <div className="kicker" style={{ color: "var(--mint)", marginBottom: 14 }}>
+            App · {p.to}
+          </div>
+          <div style={{ position: "relative", height: 520, border: "4px solid #000", boxShadow: "12px 12px 0 #000", overflow: "hidden", background: "#fff" }}>
+            <AnimatePresence initial={false}>
+              <motion.img key={p.app} src={`web/${p.app}.jpg`} {...fade} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
+            </AnimatePresence>
+          </div>
+        </div>
+      </Item>
+    </Slide>
+  );
+}
+
+/* ============================================================ Cierre */
+// Toma de Krea (cocina al amanecer, contrapunto de la noche del trailer) que se funde
+// a verde de marca con el cierre. En modo estatico se ve directo la tarjeta final.
+export function Cierre() {
+  const isStatic = useContext(StaticCtx);
+  const at = (d) => (isStatic ? { duration: 0 } : { delay: d, duration: 0.9, ease });
+  const hidden = isStatic ? false : undefined;
+  return (
+    <div className="slide dark" style={{ padding: 0, background: "#000" }}>
+      {!isStatic && <video src="web/cierre.mp4" autoPlay muted playsInline preload="auto" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />}
+      <motion.div
+        initial={hidden ?? { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={isStatic ? { duration: 0 } : { delay: 5, duration: 1.6, ease: easeInOut }}
+        style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, rgba(15,76,45,.9) 0%, rgba(6,30,18,.97) 75%)" }}
+      />
+      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", color: "#fff" }}>
+        <motion.div initial={hidden ?? { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={isStatic ? { duration: 0 } : { delay: 5.8, ...spring }}>
+          <Logo size={120} shadow={8} />
+        </motion.div>
+        <motion.div initial={hidden ?? { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={at(6.3)} style={{ font: "500 40px/1.2 var(--f-head)", marginTop: 44, color: "var(--mint)" }}>
+          Tu plan, en tu bolsillo.
+        </motion.div>
+        <motion.div initial={hidden ?? { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={at(6.9)} style={{ font: "700 200px/1 var(--f-head)", letterSpacing: "-.035em", marginTop: 34 }}>
+          Gracias
+        </motion.div>
+        <motion.div initial={hidden ?? { opacity: 0 }} animate={{ opacity: 1 }} transition={at(7.8)} className="kicker" style={{ marginTop: 46, fontSize: 22, color: "var(--mint)" }}>
+          ¿Preguntas?
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================ 21. Trailer */
+// Cierre: trailer de 60 s a pantalla completa. El mp4 vive junto al index.html
+// (public/ en dev, se copia al publicar) para no inflar el HTML autocontenido.
+export function Trailer() {
+  const ref = useRef(null);
+  const isStatic = useContext(StaticCtx);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  // Intenta reproducir con sonido; si el navegador lo bloquea (sin interaccion previa),
+  // arranca en silencio y el primer clic activa el audio.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || isStatic) return;
+    el.muted = false;
+    el.play().catch(() => {
+      el.muted = true;
+      setMuted(true);
+      el.play().catch(() => {});
+    });
+  }, [isStatic]);
+  const toggle = () => {
+    const el = ref.current;
+    if (!el) return;
+    if (el.muted) {
+      el.muted = false;
+      setMuted(false);
+      if (el.paused) el.play();
+      return;
+    }
+    if (el.paused) {
+      if (el.ended) el.currentTime = 0;
+      el.play();
+    } else el.pause();
+  };
+  const hint = muted ? "Clic para activar el sonido" : !playing ? "Clic en el video para reproducir" : null;
+  return (
+    <div className="slide dark" style={{ padding: 0, background: "#000" }}>
+      <video
+        ref={ref}
+        className="interactive"
+        src="trailer.mp4"
+        poster="trailer-poster.jpg"
+        playsInline
+        preload="auto"
+        onClick={toggle}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", cursor: "pointer" }}
+      />
+      {hint && (
+        <div style={{ position: "absolute", left: 108, bottom: 60, pointerEvents: "none", font: "700 18px/1 var(--f-mono)", letterSpacing: ".14em", textTransform: "uppercase", color: "var(--mint)" }}>
+          {hint}
+        </div>
+      )}
+    </div>
   );
 }

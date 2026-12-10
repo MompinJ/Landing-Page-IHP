@@ -7,6 +7,10 @@ import * as S from "./slides.jsx";
 // sec: seccion (para la tarjeta de capitulo); tr: transicion de entrada
 const SLIDES = [
   { C: S.Portada, t: "Check-Eat Móvil", sec: "app", tr: "zoom" },
+  { C: S.Trailer, t: "Trailer", sec: "app", tr: "zoom" },
+  { C: S.Sistema, t: "El sistema completo", sec: "app", tr: "tiles" },
+  { C: S.WebNutriologa, t: "La web de la nutrióloga", sec: "app", tr: "wipe" },
+  { C: S.WebApp, t: "De la web a la app", sec: "app", tr: "push" },
   { C: S.Problema, t: "El problema", sec: "app", tr: "tiles" },
   { C: S.Vistazo, t: "La app de un vistazo", sec: "app", tr: "push" },
   { C: S.Hoy, t: "Hoy", sec: "app", tr: "wipe" },
@@ -23,10 +27,8 @@ const SLIDES = [
   { C: S.ServidorDentro, t: "El servidor por dentro", sec: "tec", tr: "push" },
   { C: S.BaseDatos, t: "Base de datos", sec: "tec", tr: "rise" },
   { C: S.Despliegue, t: "Despliegue", sec: "tec", tr: "wipe" },
-  { C: S.Versiones, t: "Versiones", sec: "tec", tr: "push" },
   { C: S.Calidad, t: "Calidad", sec: "tec", tr: "rise" },
-  { C: S.Piloto, t: "Piloto y modelo", sec: "fin", tr: "tiles" },
-  { C: S.Siguientes, t: "Siguientes pasos", sec: "fin", tr: "zoom" },
+  { C: S.Cierre, t: "Gracias", sec: "fin", tr: "zoom" },
 ];
 const CHAPTERS = {
   tec: { num: "Parte 2", name: "Estructura técnica", sub: "Arquitectura, lenguajes, app, servidor, datos, despliegue, versiones y calidad." },
