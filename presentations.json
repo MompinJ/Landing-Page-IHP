@@ -51,6 +51,24 @@
       "path": "presentations/check-eat/index.html"
     },
     {
+      "slug": "programacion-una-maquina",
+      "title": "Programación de n trabajos en una máquina",
+      "subtitle": "Actividad 5, análisis de caso — Administración de Operaciones, UCC",
+      "description": "Resolución del Problema 8 de Jacobs y Chase (2019, p. 615): ocho trabajos en una sola máquina, programados con la regla del tiempo de operación más breve (TOB) y con los trabajos atrasados E y G en primer lugar. Caso propio (un taller de corte láser en Veracruz), marco conceptual con citas APA 7, fórmulas en MathML con aspecto de editor de ecuaciones, tablas y figuras con formato APA, diagramas de Gantt, comparación de las medidas de desempeño, verificación de la razonabilidad, interpretación, recomendación, conclusión, referencias y declaración de uso de IA. 19 diapositivas en React sobre la plantilla oficial de la UCC; con ?print se exporta a PDF para Canva.",
+      "date": "2026-11",
+      "tags": [
+        "UCC",
+        "Administración de Operaciones",
+        "Programación n/1",
+        "Regla TOB",
+        "APA 7",
+        "React"
+      ],
+      "accent": "#005074",
+      "theme": "programacion-una-maquina",
+      "path": "presentations/programacion-una-maquina/index.html"
+    },
+    {
       "slug": "cierre-sap-s4hana",
       "title": "Cierre del proyecto SAP S/4HANA",
       "subtitle": "Meridian Motors Group — Unidad 5, UCC",

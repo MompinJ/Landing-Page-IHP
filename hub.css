@@ -2368,3 +2368,50 @@ code {
   width: 14px; height: 14px;
   background: #4589ff;
 }
+
+/* ============================================================
+   TEMA: programacion-una-maquina — PLANTILLA OFICIAL UCC
+   banda azul petroleo con franja clara, cuerpo blanco y
+   pestana de numero de pagina inclinada
+   ============================================================ */
+.hub-card[data-theme="programacion-una-maquina"] {
+  --card-accent: #1a87b5;
+  border: none;
+  border-radius: 0;
+  box-shadow: 9px 9px 0 #005074;
+  background: #ffffff;
+  color: #1d1d1b;
+  padding-top: 5.2rem;
+  font-family: Arial, 'Liberation Sans', Helvetica, sans-serif;
+}
+.hub-card[data-theme="programacion-una-maquina"]:hover { box-shadow: 16px 16px 0 #1a87b5; }
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__chrome {
+  top: 0; left: 0; right: 0;
+  height: 3.6rem;
+  background:
+    linear-gradient(90deg, transparent 0 4.6rem, #1a87b5 4.6rem 5.1rem, transparent 5.1rem),
+    #005074;
+}
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__kind {
+  position: absolute; top: 1.25rem; left: 5.8rem; z-index: 2;
+  font-family: Arial, 'Liberation Sans', sans-serif; font-weight: 700;
+  font-size: 0.78rem; letter-spacing: 0.08em; color: #ffffff;
+}
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__kind::before { content: "UCC // OPERACIONES"; }
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__arrow { color: #ffffff; z-index: 2; }
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__date { color: #4d4d4d; font-family: Arial, sans-serif; font-weight: 700; }
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__title {
+  font-family: Arial, 'Liberation Sans', sans-serif; font-weight: 700; color: #005074; letter-spacing: -0.01em;
+}
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__subtitle { font-family: Arial, sans-serif; color: #1a87b5; }
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__desc { font-family: Arial, sans-serif; color: #4a4a4a; }
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__tag {
+  font-family: Arial, sans-serif; border: none; border-radius: 0; background: #e6f1f7; color: #005074;
+}
+/* pestana de numero de pagina, como en la plantilla */
+.hub-card[data-theme="programacion-una-maquina"] .hub-card__deco {
+  bottom: 1.1rem; right: 0;
+  width: 2.6rem; height: 1.3rem;
+  background: #005074;
+  transform: skewY(5deg);
+}
