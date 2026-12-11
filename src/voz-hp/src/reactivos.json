@@ -403,7 +403,7 @@
  },
  {
   "id": "C3",
-  "texto": "La Gerencia General comunica con claridad hacia dónde va la organización.",
+  "texto": "Mi jefe inmediato comunica con claridad hacia dónde va la organización.",
   "dominio": "Comunicación y transparencia"
  },
  {
@@ -423,7 +423,7 @@
  },
  {
   "id": "C7",
-  "texto": "Las distintas áreas de HP colaboran entre sí sin fricciones.",
+  "texto": "En mi unidad de negocio, las distintas áreas colaboran entre sí sin fricciones.",
   "dominio": "Trabajo en equipo"
  },
  {
@@ -443,12 +443,12 @@
  },
  {
   "id": "C11",
-  "texto": "La Gerencia General cumple lo que promete.",
+  "texto": "Mi jefe inmediato cumple lo que promete.",
   "dominio": "Confianza y liderazgo directivo"
  },
  {
   "id": "C12",
-  "texto": "Los líderes de HP predican con el ejemplo.",
+  "texto": "Los líderes de mi unidad de negocio predican con el ejemplo.",
   "dominio": "Confianza y liderazgo directivo"
  },
  {
@@ -603,7 +603,7 @@
  },
  {
   "id": "C43",
-  "texto": "En una escala de 0 a 10, ¿qué tan probable es que recomiendes a HP como lugar de trabajo a un familiar o amigo?",
+  "texto": "En una escala de 0 a 5, ¿qué tan probable es que recomiendes a HP como lugar de trabajo a un familiar o amigo?",
   "dominio": "Global eNPS o Índice neto de Recomendación del Empleado."
  },
  {

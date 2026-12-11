@@ -2,7 +2,7 @@
  * Cómo leer una fila de `voz_respuestas` (ver supabase/voz-hp.sql).
  *
  * Valores guardados: 1 = Siempre / Totalmente de acuerdo … 5 = Nunca / Totalmente en desacuerdo,
- * 0 = No aplica, C43 de 0 a 10. Lo no contestado no viene.
+ * 0 = No aplica, C43 de 0 a 5. Lo no contestado no viene.
  * La calificación del instrumento (sección 6) vive en la vista `voz_respuestas_largo` de Supabase.
  */
 import type { Fila, ReactivoBD } from './api'
@@ -13,7 +13,7 @@ export const ACU = ['Totalmente de acuerdo', 'De acuerdo', 'Ni de acuerdo ni en 
 /** Texto de la opción elegida, tal como la vio quien respondió. */
 export function textoRespuesta(q: ReactivoBD, v: number | undefined): string {
   if (v === undefined) return 'Sin respuesta'
-  if (q.escala === '0-10') return `${v} de 10`
+  if (q.escala === '0-10' || q.escala === '0-5') return `${v} de 5`  // C43 en 0 a 5 desde la rev2 (2026-12-11)
   if (v === 0) return 'No aplica'
   return (q.escala === 'acuerdo' ? ACU : FREC)[v - 1] ?? String(v)
 }

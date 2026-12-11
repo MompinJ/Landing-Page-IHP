@@ -29,8 +29,8 @@ const NOMBRES: Record<string, string> = {
 const MOD: Record<Mod, { nombre: string; intro: string }> = {
   A: { nombre: 'Factores de riesgo psicosocial', intro: 'Elige la opción que mejor describa tu experiencia en los últimos 12 meses. Si una pregunta no aplica a tu puesto, marca «No aplica».' },
   B: { nombre: 'Entorno organizacional', intro: 'Elige la opción que mejor describa tu experiencia en los últimos 12 meses.' },
-  C: { nombre: 'Clima laboral', intro: 'Indica qué tan de acuerdo estás con cada afirmación. En la pregunta C43 elige un número del 0 al 10.' },
-  D: { nombre: 'Preguntas abiertas', intro: 'Son opcionales y no se califican. Por favor, no escribas nombres de personas.' },
+  C: { nombre: 'Clima laboral', intro: 'Indica qué tan de acuerdo estás con cada afirmación. En la pregunta C43 elige un número del 0 al 5.' },
+  D: { nombre: 'Preguntas abiertas', intro: 'Las preguntas de este apartado no tienen una calificación especifica y sus respuestas no representan una valoración cuantitativa. Sin embargo, son de gran importancia para conocer y comprender la percepción individual de cada colaborador respecto al clima laboral, el entorno de trabajo y el orgullo de pertenencia a Hutchison Ports.' },
 }
 const NUEVO: Estado = { paso: 'bienvenida', consentimiento: false, datos: {}, resp: {}, abiertas: {} }
 
@@ -93,7 +93,7 @@ function inicial(): Estado {
 }
 
 // ---------- diálogo ----------
-type Dialogo = { titulo: string; texto: string; ok: string; cancelar?: string; alOk?: () => void; alCancelar?: () => void }
+type Dialogo = { titulo: string; texto: string | string[]; ok: string; cancelar?: string; alOk?: () => void; alCancelar?: () => void }
 function Modal({ d, cerrar }: { d: Dialogo; cerrar: () => void }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') { cerrar(); d.alCancelar?.() } }
@@ -103,7 +103,9 @@ function Modal({ d, cerrar }: { d: Dialogo; cerrar: () => void }) {
     <div className="dialogo-fondo" role="presentation">
       <div className="dialogo" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
         <h2 id="dlg-t">{d.titulo}</h2>
-        <p>{d.texto}</p>
+        {Array.isArray(d.texto)
+          ? <div className="dialogo-largo">{d.texto.map((t, i) => /^\d+\.\s/.test(t) || i === 0 ? <h3 key={i}>{t}</h3> : <p key={i}>{t}</p>)}</div>
+          : <p>{d.texto}</p>}
         <div className="acciones">
           {d.cancelar && <button className="btn btn-sec" type="button" onClick={() => { cerrar(); d.alCancelar?.() }}>{d.cancelar}</button>}
           <button className="btn btn-prim" type="button" autoFocus onClick={() => { cerrar(); d.alOk?.() }}>{d.ok}</button>
@@ -116,7 +118,7 @@ function Modal({ d, cerrar }: { d: Dialogo; cerrar: () => void }) {
 /**
  * Una encuesta como fila de `public.voz_respuestas` (ver supabase/voz-hp.sql).
  * Se guarda la POSICIÓN de la opción: 1 = Siempre / Totalmente de acuerdo … 5 = Nunca /
- * Totalmente en desacuerdo, 0 = No aplica; C43 de 0 a 10. Lo no contestado no viaja.
+ * Totalmente en desacuerdo, 0 = No aplica; C43 de 0 a 5. Lo no contestado no viaja.
  * Sin hora, nombre ni nada que identifique: la fecha la pone el servidor.
  */
 function filaSupabase(d: Record<string, string>, resp: Record<string, string>, abiertas: Record<string, string>) {
@@ -176,10 +178,10 @@ export default function App() {
   const dato = (id: string, v: string) => cambia(e => ({ ...e, datos: { ...e.datos, [id]: v } }))
   const sigPaso = () => seq[Math.min(seq.length - 1, idx + 1)]
 
-  // ---------- teclado: 1 a 6 contestan la primera pregunta sin responder del bloque (C43: 0 a 9) ----------
+  // ---------- teclado: 1 a 6 contestan la primera pregunta sin responder del bloque (C43: 0 a 5) ----------
   const enBloque = (pm === 'A' || pm === 'B' || pm === 'C') && pr !== undefined && pr !== 'intro'
   const gAct = enBloque ? grupos(pm as 'A' | 'B' | 'C', datos)[Number(pr)] : undefined
-  const opsDe = (id: string) => id === 'C43' ? Array.from({ length: 11 }, (_, n) => String(n)) : (id[0] === 'C' ? ACU : FREC).concat([NA])
+  const opsDe = (id: string) => id === 'C43' ? Array.from({ length: 6 }, (_, n) => String(n)) : (id[0] === 'C' ? ACU : FREC).concat([NA])
   const activa = !gAct ? undefined
     : (fila && gAct.items.some(q => q.id === fila) ? fila : (gAct.items.find(q => resp[q.id] === undefined) ?? gAct.items[0]).id)
   /** Contesta y pasa las teclas a la pregunta siguiente del bloque. */
@@ -220,7 +222,7 @@ export default function App() {
       }
       if (!/^[0-9]$/.test(e.key)) return
       const n = Number(e.key), ops = opsDe(activa)
-      const v = activa === 'C43' ? String(n) : n >= 1 && n <= ops.length ? ops[n - 1] : null
+      const v = activa === 'C43' ? (n <= 5 ? String(n) : null) : n >= 1 && n <= ops.length ? ops[n - 1] : null
       if (v === null) return
       e.preventDefault()
       contesta(activa, v, true)
@@ -300,7 +302,7 @@ export default function App() {
           <div className="centro">
             <h1>VOZ HP</h1><h2>Tu experiencia cuenta</h2><div className="regla" />
             <p className="lead">Una encuesta anónima y confidencial para conocer cómo es trabajar en Hutchison Ports. No hay respuestas buenas ni malas: piensa en tu experiencia de los últimos 12 meses.</p>
-            <p className="sub">Nadie en HP verá tus respuestas individuales. Responder es voluntario, pero tu opinión ayuda a mejorar las condiciones de trabajo de todas y todos.</p>
+            <p className="sub">Nadie en Hutchison Ports verá tus respuestas individuales. Responder es voluntario, pero tu opinión ayuda a mejorar las condiciones de trabajo de todas y todos.</p>
             <label className="consent">
               <input className="oculto" type="checkbox" checked={estado.consentimiento} onChange={e => cambia(s => ({ ...s, consentimiento: e.target.checked }))} />
               <span className="casilla" />
@@ -375,6 +377,10 @@ export default function App() {
             <h2>{MOD[m].nombre}</h2>
             <div className="regla" />
             <p className="lead">{MOD[m].intro}</p>
+            {m === 'D' && <>
+              <p className="sub">Se invita a responder con honestidad, apertura y libertad, tomando como referencia la experiencia personal de cada uno. Es importante que las respuestas reflejen el sentir y las vivencias propias, evitando hacer referencia a otras personas o emitir juicios sobre sus experiencias.</p>
+              <p className="sub">La finalidad es dar voz a cada colaborador y obtener una perspectiva auténtica que contribuya a identificar áreas de oportunidad y fortalecer el entorno laboral.</p>
+            </>}
             {m === 'C' && <p className="cambio"><b>Cambia la escala.</b> Hasta ahora respondiste con qué frecuencia te pasa algo; en este módulo indicarás qué tan de acuerdo estás con cada afirmación.</p>}
             {escala && <p className="escala-muestra" aria-label="Opciones de respuesta">{escala.map(o => <span key={o}>{o}</span>)}</p>}
             <div className="pausa-acciones">
@@ -412,7 +418,7 @@ export default function App() {
           <div className="tramos" aria-label={'Bloque ' + (i + 1) + ' de ' + gs.length}>
             {gs.map((x, k) => <span key={x.nombre} className={k < i ? 'hecho' : k === i ? 'actual' : ''} title={x.nombre} />)}
           </div>
-          <p className="intro">{MOD[m].intro} <span className="teclas">Con el teclado: 1 a 6 para contestar{m === 'C' ? ' (en C43, del 0 al 9)' : ''}, ← → para cambiar la respuesta, ↑ ↓ para cambiar de pregunta y Enter para continuar.</span></p>
+          <p className="intro">{MOD[m].intro} <span className="teclas">Con el teclado: 1 a 6 para contestar{m === 'C' ? ' (en C43, del 0 al 5)' : ''}, ← → para cambiar la respuesta, ↑ ↓ para cambiar de pregunta y Enter para continuar.</span></p>
           <section className="bloque">
             <div className="bloque-cab">
               <h2>{g.nombre}</h2>
@@ -424,7 +430,7 @@ export default function App() {
                 {q.id === 'C43'
                   ? <div className="escala10-wrap">
                       <div className="escala10" role="radiogroup" aria-labelledby={'t-' + q.id}>{opsDe(q.id).map((o, k) => opcion(q, o, k))}</div>
-                      <div className="escala10-pie"><span>0 = nada probable</span><span>10 = muy probable</span></div>
+                      <div className="escala10-pie"><span>0 = nada probable</span><span>5 = muy probable</span></div>
                     </div>
                   : <div className="ops" role="radiogroup" aria-labelledby={'t-' + q.id}>{opsDe(q.id).map((o, k) => opcion(q, o, k))}</div>}
               </div>
@@ -468,9 +474,17 @@ export default function App() {
         <section className="lado">
           <img className="logo" src={logoColor} alt="Hutchison Ports" />
           <div className="centro">
-            <h1>¡Gracias por tu voz!</h1>
+            <h1>¡Gracias por participar en VOZ HP!</h1>
             <div className="regla" />
-            <p className="lead">Tus respuestas son anónimas. Compartiremos contigo los resultados.</p>
+            <p className="lead">Agradecemos tu tiempo, honestidad y disposición para compartir tu experiencia y percepción sobre el entorno laboral en Hutchison Ports.</p>
+            <p className="sub">Tu participación es fundamental para conocer el sentir de nuestros colaboradores, identificar áreas de oportunidad y fortalecer un ambiente de trabajo positivo, saludable y alineado con nuestros valores institucionales.</p>
+            <h2>¿Qué sigue?</h2>
+            <p className="sub">Los resultados de este ejercicio serán integrados y analizados de manera general. La presentación de resultados está prevista para {CFG.RESULTADOS_FECHA}, a través de los canales institucionales correspondientes.</p>
+            <h2>Estamos para escucharte.</h2>
+            <p className="sub">Si necesitas orientación, acompañamiento o deseas compartir alguna situación que requiera atención, puedes comunicarte a través de los siguientes canales:</p>
+            <p className="sub"><b>Línea de apoyo HP:</b> {CFG.APOYO_TELEFONO}<br /><b>Canal de atención:</b> {CFG.APOYO_CORREO}</p>
+            <p className="sub">Gracias por contribuir a construir un mejor entorno laboral.</p>
+            <p className="firma">VOZ HP  |  Tu experiencia cuenta, tu voz transforma.</p>
             <div className="pausa-acciones">
               <button type="button" className="btn btn-prim" onClick={() => { borrar(); setEstado({ ...NUEVO }); location.hash = '' }}>
                 <ArrowLeft size={18} strokeWidth={2.2} aria-hidden="true" />Volver al inicio

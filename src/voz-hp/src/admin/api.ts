@@ -22,7 +22,7 @@ export type Fila = {
 
 export type ReactivoBD = {
   id: string; modulo: 'A' | 'B' | 'C' | 'D'; dominio: string | null
-  escala: 'frecuencia' | 'acuerdo' | '0-10' | 'abierta'; polaridad: '+' | '−' | null
+  escala: 'frecuencia' | 'acuerdo' | '0-10' | '0-5' | 'abierta'; polaridad: '+' | '−' | null
   invertido: boolean; condicion: 'cargo' | 'clientes' | null; orden: number; texto: string
 }
 

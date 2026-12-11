@@ -114,16 +114,16 @@ insert into public.voz_reactivos (id, modulo, dominio, escala, polaridad, condic
   ('B12', 'B', 'Pertenencia e inestabilidad', 'frecuencia', '+', null, 64, 'Me preocupa que mis condiciones de trabajo empeoren sin previo aviso.'),
   ('C1', 'C', 'Comunicación y transparencia', 'acuerdo', null, null, 65, 'Recibo a tiempo la información que necesito para trabajar.'),
   ('C2', 'C', 'Comunicación y transparencia', 'acuerdo', null, null, 66, 'Entiendo los objetivos y prioridades de mi área.'),
-  ('C3', 'C', 'Comunicación y transparencia', 'acuerdo', null, null, 67, 'La Gerencia General comunica con claridad hacia dónde va la organización.'),
+  ('C3', 'C', 'Comunicación y transparencia', 'acuerdo', null, null, 67, 'Mi jefe inmediato comunica con claridad hacia dónde va la organización.'),
   ('C4', 'C', 'Comunicación y transparencia', 'acuerdo', null, null, 68, 'Puedo expresar mi opinión aunque difiera de la de mi jefe(a).'),
   ('C5', 'C', 'Comunicación y transparencia', 'acuerdo', null, null, 69, 'Existen canales para plantear dudas, quejas o sugerencias, y funcionan.'),
   ('C6', 'C', 'Trabajo en equipo', 'acuerdo', null, null, 70, 'En mi área trabajamos con un objetivo común.'),
-  ('C7', 'C', 'Trabajo en equipo', 'acuerdo', null, null, 71, 'Las distintas áreas de HP colaboran entre sí sin fricciones.'),
+  ('C7', 'C', 'Trabajo en equipo', 'acuerdo', null, null, 71, 'En mi unidad de negocio, las distintas áreas colaboran entre sí sin fricciones.'),
   ('C8', 'C', 'Trabajo en equipo', 'acuerdo', null, null, 72, 'En mi equipo se comparte el conocimiento y la información.'),
   ('C9', 'C', 'Trabajo en equipo', 'acuerdo', null, null, 73, 'Los conflictos en mi equipo se resuelven de manera constructiva.'),
   ('C10', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 74, 'Confío en las decisiones de la alta dirección.'),
-  ('C11', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 75, 'La Gerencia General cumple lo que promete.'),
-  ('C12', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 76, 'Los líderes de HP predican con el ejemplo.'),
+  ('C11', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 75, 'Mi jefe inmediato cumple lo que promete.'),
+  ('C12', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 76, 'Los líderes de mi unidad de negocio predican con el ejemplo.'),
   ('C13', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 77, 'Mi jefe(a) directo(a) genera confianza en el equipo.'),
   ('C14', 'C', 'Confianza y liderazgo directivo', 'acuerdo', null, null, 78, 'Las decisiones que me afectan se toman con criterios justos y transparentes.'),
   ('C15', 'C', 'Cultura, valores y ética', 'acuerdo', null, null, 79, 'Conozco los valores de HP.'),
@@ -154,7 +154,7 @@ insert into public.voz_reactivos (id, modulo, dominio, escala, polaridad, condic
   ('C40', 'C', 'Procesos y recursos', 'acuerdo', null, null, 104, 'Los trámites internos (permisos, compras, solicitudes) son ágiles.'),
   ('C41', 'C', 'Procesos y recursos', 'acuerdo', null, null, 105, 'Mi nómina y mis pagos se realizan de forma correcta y puntual.'),
   ('C42', 'C', 'Global', 'acuerdo', null, null, 106, 'En general, estoy satisfecho(a) con mi trabajo en HP.'),
-  ('C43', 'C', 'Global', '0-10', null, null, 107, 'En una escala de 0 a 10, ¿qué tan probable es que recomiendes a HP como lugar de trabajo a un familiar o amigo?'),
+  ('C43', 'C', 'Global', '0-10', null, null, 107, 'En una escala de 0 a 5, ¿qué tan probable es que recomiendes a HP como lugar de trabajo a un familiar o amigo?'),
   ('C44', 'C', 'Global', 'acuerdo', null, null, 108, 'Dentro de un año me veo trabajando en HP.'),
   ('D1', 'D', null, 'abierta', null, null, 109, '¿Qué es lo mejor de trabajar en HP?'),
   ('D2', 'D', null, 'abierta', null, null, 110, '¿Qué es lo primero que cambiarías para mejorar tu día a día en el trabajo?'),
@@ -175,7 +175,7 @@ update public.voz_reactivos set invertido = true where id = 'C37';
 --   escala acuerdo:    1 Totalmente de acuerdo · 2 De acuerdo · 3 Ni de acuerdo
 --                      ni en desacuerdo · 4 En desacuerdo · 5 Totalmente en
 --                      desacuerdo · 0 No aplica
---   C43 (eNPS):        0 a 10
+--   C43 (eNPS):        0 a 5 desde la rev2 (antes 0 a 10; el check acepta ambos)
 --
 -- Un reactivo que no se contestó NO aparece en el objeto: «no contestó» y «No
 -- aplica» son cosas distintas y no se pueden confundir.
@@ -407,3 +407,13 @@ create policy vr_admin_leer on public.voz_respuestas
 drop policy if exists vq_admin_leer on public.voz_reactivos;
 create policy vq_admin_leer on public.voz_reactivos
   for select to authenticated using ((select private.es_admin_voz()));
+
+-- ---------------------------------------------------------------------------------------------
+-- Instrumento rev2 (2026-12-11): nueva redacción de C3, C7, C11 y C12, y C43 pasa a escala 0 a 5.
+-- Para un proyecto donde el esquema ya estaba aplicado, basta con esto (los textos solo los usa
+-- el panel de administración; el check de respuestas ya acepta 0 a 5 en C43):
+-- update public.voz_reactivos set texto = 'Mi jefe inmediato comunica con claridad hacia dónde va la organización.' where id = 'C3';
+-- update public.voz_reactivos set texto = 'En mi unidad de negocio, las distintas áreas colaboran entre sí sin fricciones.' where id = 'C7';
+-- update public.voz_reactivos set texto = 'Mi jefe inmediato cumple lo que promete.' where id = 'C11';
+-- update public.voz_reactivos set texto = 'Los líderes de mi unidad de negocio predican con el ejemplo.' where id = 'C12';
+-- update public.voz_reactivos set texto = 'En una escala de 0 a 5, ¿qué tan probable es que recomiendes a HP como lugar de trabajo a un familiar o amigo?' where id = 'C43';
